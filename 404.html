@@ -1,0 +1,142 @@
+﻿<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found – WellNest</title>
+  <meta name="description" content="The page you're looking for doesn't exist. Return to the WellNest homepage." />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/wellnest-fixes.css" />
+  <script defer src="js/app.js"></script>
+</head>
+<body class="error-404-page subpage-shell homepage-hero">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header id="site-header">
+    <nav>
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="WellNest logo" style="height:48px;width:auto;vertical-align:middle;" width="1024" height="1024" />
+        <span style="margin-left:.5em;vertical-align:middle;font-weight:bold;font-size:1.2em;">WellNest</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="volunteering.html">Volunteer</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="job-seekers.html">Job Seekers</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-btn" id="theme-btn" aria-label="Toggle dark mode">🌙</button>
+        <a class="nav-book" href="booking.html">Book an Activity</a>
+        <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="events.html">Events</a>
+      <a href="volunteering.html">Volunteer</a>
+          <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+      <a href="job-seekers.html">Job Seekers</a>
+          <a href="booking.html" class="mobile-book-btn">Book an Activity</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="section container">
+      <div class="error-page fade-up">
+
+        <!-- Outline compass SVG illustration -->
+        <div aria-hidden="true" style="margin-bottom:1.5rem;color:var(--primary);opacity:.35;">
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+          </svg>
+        </div>
+
+        <!-- Large 404 -->
+        <div class="error-code" aria-hidden="true">404</div>
+
+        <h1 class="error-title">Page Not Found</h1>
+
+        <p class="error-desc">
+          The page you're looking for doesn't exist or may have moved. Try one of the links below to find your way back.
+        </p>
+
+        <div class="error-actions">
+          <a href="index.html" class="btn btn-primary">Return Home →</a>
+          <a href="services.html" class="btn btn-ghost">Browse Services</a>
+        </div>
+
+        <p style="margin-top:2.5rem;font-size:.88rem;color:var(--muted-fg);">
+          Need help? <a href="contact.html" style="color:var(--primary);font-weight:600;">View prototype contact information</a>. Contact details shown on this site are unverified.
+        </p>
+
+      </div>
+    </section>
+  </main>
+
+  <div class="page-tools">
+    <button type="button" class="sos-btn" onclick="showSOS()" aria-label="Get urgent help">
+      <div class="sos-icon">SOS</div>URGENT HELP
+    </button>
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="WellNest logo" style="height:36px;width:auto;" loading="lazy" decoding="async" width="1024" height="1024" />
+          <span>WellNest</span>
+        </div>
+        <p>This is a community wellbeing website prototype. Organisation, service, location and contact details are illustrative and unverified.</p>
+        <p class="footer-note">This demonstration does not provide services or transmit contact messages or bookings.</p>
+      </div>
+
+      <div>
+        <h2>Navigate</h2>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+          <a href="events.html">Events</a>
+      <a href="volunteering.html">Volunteer</a>
+          <a href="news.html">News</a>
+          <a href="contact.html">Contact</a>
+          <a href="job-seekers.html">Job Seekers</a>
+        </div>
+      </div>
+
+      <div>
+        <h2>Contact</h2>
+        <div class="footer-contact">
+          <p>No verified address, phone number or email is available for this prototype.</p></div>
+        <h2 class="mt-lg">Help</h2>
+        <div class="footer-contact">
+          <p>Use the urgent help button for immediate guidance.</p>
+          <p>The contact form is a demonstration; it does not send a message.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 WellNest. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>
+
+
+
+
+
+
+
