@@ -1,0 +1,695 @@
+/* ============================================================
+   WELLNEST FIXES — wellnest-fixes.css
+   Navigation, mobile layout, floating buttons, responsive fixes
+   Applied after style.css
+   ============================================================ */
+
+/* ══════════════════════════════════════════════════════════
+   1. NAV-BOOK BUTTON — base styles for all non-homepage pages
+   ══════════════════════════════════════════════════════════ */
+
+.nav-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  background: var(--primary);
+  color: #fff !important;
+  border: 1.5px solid var(--primary);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  min-width: 0;
+}
+
+.nav-book:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.dark .nav-book {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+/* ══════════════════════════════════════════════════════════
+   2. DESKTOP NAVIGATION — responsive container, prevent clipping
+   ══════════════════════════════════════════════════════════ */
+
+/* Ensure the nav container allows wrapping and prevents overflow */
+#site-header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: nowrap;
+  min-height: 64px;
+  overflow: visible;
+}
+
+/* Logo must never shrink */
+#site-header .logo {
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+/* Nav links: allow shrinking slightly but not collapsing */
+#site-header .nav-links {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: visible;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0;
+}
+
+/* Nav right: never shrink */
+#site-header .nav-right {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* At 1200px wide, reduce nav link padding to fit all 8 links + Book button */
+@media (max-width: 1200px) {
+  .nav-links a {
+    padding: 0.4rem 0.6rem !important;
+    font-size: 0.82rem !important;
+  }
+  .nav-book {
+    padding: 7px 12px;
+    font-size: 0.82rem;
+  }
+}
+
+/* At 1080px: switch to hamburger so nothing clips */
+@media (max-width: 1080px) {
+  #site-header .nav-links {
+    display: none !important;
+  }
+  #site-header .menu-btn {
+    display: flex !important;
+  }
+  .nav-book {
+    display: none !important;
+  }
+}
+
+/* Below 768px already hides nav-links via existing CSS.
+   Override homepage-hero which also hides nav-book at 900px.
+   The book button lives in the mobile menu instead. */
+@media (max-width: 1080px) {
+  body.homepage-hero .nav-book {
+    display: none !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   3. MOBILE MENU — full-width Book an Activity button
+   ══════════════════════════════════════════════════════════ */
+
+/* Ensure mobile menu shows all 8 links in a column */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  padding: 0.75rem 1rem 1rem;
+  gap: 0.15rem;
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.mobile-menu.open {
+  display: flex;
+}
+
+/* Book an Activity — full-width pill in mobile menu */
+.mobile-book-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--primary);
+  color: #fff !important;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  transition: background 0.2s ease;
+  min-height: 48px;
+}
+
+.mobile-book-btn:hover {
+  background: var(--primary-dark);
+}
+
+/* Dark mode mobile book button */
+.dark .mobile-book-btn {
+  background: var(--primary);
+}
+
+/* High contrast mobile book button */
+html.a11y-high-contrast .mobile-book-btn {
+  background: var(--primary) !important;
+  color: var(--primary-fg) !important;
+  border: 2px solid var(--border) !important;
+}
+
+/* Focus ring for keyboard users */
+.mobile-book-btn:focus-visible {
+  outline: 3px solid var(--primary-light);
+  outline-offset: 3px;
+}
+
+/* Homepage-hero mobile menu: Book button should be dark */
+body.homepage-hero #site-header .mobile-book-btn {
+  background: #142319;
+  color: #fff;
+}
+
+html.dark body.homepage-hero #site-header .mobile-book-btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Mobile menu separator before Book button */
+.mobile-book-btn::before {
+  display: none; /* remove any pseudo-element interference */
+}
+
+/* Minimum 44px touch targets for all mobile menu links */
+.mobile-menu a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.55rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted-fg);
+  transition: background 0.18s, color 0.18s;
+  text-decoration: none;
+}
+
+.mobile-menu a:hover,
+.mobile-menu a[aria-current="page"] {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* ══════════════════════════════════════════════════════════
+   4. FLOATING BUTTONS — prevent overlap, correct stacking
+   ══════════════════════════════════════════════════════════ */
+
+/*
+  Stack from bottom:
+  - SOS (Urgent Help):  bottom: 1.5rem, right: 1.5rem
+  - Back to top:        bottom: 5.5rem, right: 1.5rem   (unchanged)
+  - Chat toggle:        bottom: 9.5rem, right: 1.5rem
+*/
+
+/* SOS button – keep it at the very bottom */
+.sos-btn {
+  bottom: 1.5rem !important;
+  right: 1.5rem !important;
+  z-index: 201 !important;
+}
+
+/* Back-to-top – sit above SOS */
+.back-to-top {
+  bottom: 5.5rem !important;
+  right: 1.5rem !important;
+  z-index: 199 !important;
+}
+
+/* Chat toggle – sit above back-to-top */
+#chat-toggle-btn {
+  bottom: 9.5rem !important;
+  right: 1.5rem !important;
+}
+
+/* Chat panel – opens above the chat toggle button */
+#chat-panel {
+  bottom: 14rem !important;
+  right: 1.5rem !important;
+  max-height: min(480px, calc(100dvh - 20.5rem)) !important;
+  z-index: 1100 !important;
+}
+
+/* On mobile screens, improve chat panel positioning */
+@media (max-width: 480px) {
+  .sos-btn {
+    bottom: 1rem !important;
+    right: 1rem !important;
+    padding: 0.6rem 1rem !important;
+    font-size: 0.72rem !important;
+  }
+
+  .back-to-top {
+    bottom: 4.5rem !important;
+    right: 1rem !important;
+  }
+
+  #chat-toggle-btn {
+    bottom: 8rem !important;
+    right: 1rem !important;
+    width: 3rem !important;
+    height: 3rem !important;
+  }
+
+  #chat-panel {
+    bottom: 8rem !important;
+    right: 1rem !important;
+    left: 1rem !important;
+    width: auto !important;
+    max-height: min(72vh, calc(100dvh - 13rem)) !important;
+    border-radius: var(--radius-lg) !important;
+  }
+}
+
+/* When community services section visible, adjust back-to-top */
+body.community-services-visible .back-to-top {
+  right: 1.5rem !important;
+  bottom: 5.5rem !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   5. HERO SECTION — prevent overflow on mobile
+   ══════════════════════════════════════════════════════════ */
+
+/* Ensure the split hero doesn't cause horizontal overflow */
+.wellnest-split-hero {
+  max-width: 100%;
+  overflow: hidden;
+}
+
+/* Stack hero vertically on small screens */
+@media (max-width: 700px) {
+  .wellnest-split-hero {
+    grid-template-columns: 1fr !important;
+    min-height: 0 !important;
+  }
+
+  .split-hero-content {
+    min-height: 380px !important;
+    padding: 2.5rem 1.25rem !important;
+  }
+
+  .split-hero-image {
+    min-height: 260px !important;
+    max-height: 320px;
+  }
+
+  .hero-community-card {
+    right: 12px !important;
+    bottom: 12px !important;
+    width: 160px !important;
+    padding: 24px 14px 14px !important;
+  }
+
+  .hero-community-card strong {
+    font-size: 15px !important;
+  }
+
+  .hero-community-card p {
+    font-size: 11px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-community-card {
+    display: none; /* hide on very small screens to prevent overlap */
+  }
+
+  .split-hero-content {
+    padding: 2rem 1rem !important;
+    min-height: 320px !important;
+  }
+
+  .split-hero-content h1 {
+    font-size: clamp(2rem, 10vw, 2.8rem) !important;
+  }
+}
+
+/* Community category banner — scroll on small screens */
+@media (max-width: 600px) {
+  .community-category-banner {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 14px 16px !important;
+    min-height: 0 !important;
+    scrollbar-width: none;
+  }
+
+  .community-category-banner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .community-category-list {
+    flex-wrap: nowrap !important;
+    gap: 20px !important;
+    justify-content: flex-start !important;
+  }
+
+  .community-category-item span {
+    white-space: nowrap;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   6. STANDARD HERO (non-split) — mobile fix
+   ══════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr !important;
+    min-height: 0 !important;
+    padding: 3rem 1.25rem 2.5rem !important;
+  }
+
+  .hero-bg {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    height: 220px !important;
+    order: 0;
+  }
+
+  .hero-content {
+    max-width: 100% !important;
+    order: 1;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   7. GENERAL LAYOUT — prevent horizontal overflow
+   ══════════════════════════════════════════════════════════ */
+
+/* Prevent any element wider than viewport from causing horizontal scroll */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Containers: ensure they never exceed viewport width */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Images should never overflow their containers */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Grid layouts must respect container on mobile */
+@media (max-width: 640px) {
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr !important;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   8. FOOTER — About link styling and mobile fix
+   ══════════════════════════════════════════════════════════ */
+
+/* Ensure footer link to About is visible */
+.footer-links a[href="about.html"] {
+  color: hsl(42, 10%, 58%);
+}
+
+@media (max-width: 600px) {
+  .footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   9. EVENTS CALENDAR — mobile responsiveness
+   ══════════════════════════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .events-calendar-layout {
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   10. BOOKING WIZARD — mobile fixes
+   ══════════════════════════════════════════════════════════ */
+
+@media (max-width: 600px) {
+  .stepper {
+    gap: 0.25rem;
+    overflow-x: auto;
+  }
+
+  .step-lbl {
+    font-size: 0.6rem;
+    display: none; /* hide text labels on very small screens */
+  }
+
+  .service-list {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   11. SEARCH AND ACCESSIBILITY PANELS — mobile fit
+   ══════════════════════════════════════════════════════════ */
+
+/* Search panel max-width on mobile */
+@media (max-width: 600px) {
+  .site-search-panel {
+    left: 1rem !important;
+    right: 1rem !important;
+    width: auto !important;
+    max-width: calc(100vw - 2rem) !important;
+  }
+}
+
+/* Accessibility panel: ensure it doesn't overflow on mobile */
+@media (max-width: 480px) {
+  .a11y-panel {
+    right: 0.5rem !important;
+    left: 0.5rem !important;
+    max-width: calc(100vw - 1rem) !important;
+    width: auto !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   12. CARDS — ensure they don't overflow on small screens
+   ══════════════════════════════════════════════════════════ */
+
+.card,
+.svc-card,
+.service-card,
+.event-card,
+.news-card,
+.info-card,
+.about-card,
+.involvement-card,
+.accordion-item {
+  max-width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* ══════════════════════════════════════════════════════════
+   13. ACTIVE NAV HIGHLIGHTING — About page
+   ══════════════════════════════════════════════════════════ */
+
+/* Ensure the active state works for About link */
+.nav-links a[href="about.html"][aria-current="page"],
+.nav-links a[href="about.html"].nav-active,
+.mobile-menu a[href="about.html"][aria-current="page"] {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* ══════════════════════════════════════════════════════════
+   14. DARK MODE — mobile menu and nav-book
+   ══════════════════════════════════════════════════════════ */
+
+.dark .mobile-menu {
+  background: var(--card);
+}
+
+.dark .mobile-menu a {
+  color: var(--muted-fg);
+}
+
+.dark .mobile-menu a:hover,
+.dark .mobile-menu a[aria-current="page"] {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* ══════════════════════════════════════════════════════════
+   15. PRINT STYLES — basic support
+   ══════════════════════════════════════════════════════════ */
+
+@media print {
+  #site-header,
+  footer,
+  .sos-btn,
+  .back-to-top,
+  #chat-toggle-btn,
+  #chat-panel,
+  .a11y-panel,
+  .site-search-panel {
+    display: none !important;
+  }
+
+  body {
+    color: #000 !important;
+    background: #fff !important;
+  }
+
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   16. HEADER FLOATING CARD STYLE (non-homepage pages)
+   Some pages apply homepage-hero class — ensure the floating
+   card header also shows nav-book correctly up to 1080px
+   ══════════════════════════════════════════════════════════ */
+
+/* Subpage floating card header fix for smaller screens */
+@media (min-width: 1081px) {
+  .nav-book {
+    display: inline-flex !important;
+  }
+}
+
+/* When the floating card-style header is used (non-homepage),
+   ensure it doesn't go wider than viewport */
+@media (max-width: 600px) {
+  #site-header {
+    width: calc(100% - 1rem) !important;
+    margin: 0.5rem auto !important;
+    border-radius: 12px !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════
+   17. ACCESSIBILITY — text size scaling compatibility
+   ══════════════════════════════════════════════════════════ */
+
+/* Large text: ensure header still fits */
+html.a11y-text-lg nav,
+html.a11y-text-xl nav {
+  flex-wrap: wrap;
+  min-height: auto;
+}
+
+html.a11y-text-lg .nav-links,
+html.a11y-text-xl .nav-links {
+  display: none !important; /* hide desktop links; use hamburger */
+}
+
+html.a11y-text-lg .menu-btn,
+html.a11y-text-xl .menu-btn {
+  display: flex !important;
+}
+
+html.a11y-text-lg .nav-book,
+html.a11y-text-xl .nav-book {
+  display: none !important;
+}
+
+/* ══════════════════════════════════════════════════════════
+   18. ABOUT PAGE — split hero fix (uses homepage-hero class)
+   ══════════════════════════════════════════════════════════ */
+
+body.about-page .wellnest-split-hero {
+  min-height: clamp(400px, 60vh, 580px);
+}
+
+#site-header .theme-btn,
+#site-header .menu-btn,
+#site-header .site-search-btn,
+#site-header .a11y-btn {
+  min-width: 44px !important;
+  min-height: 44px !important;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 375px) {
+  body.homepage-hero #site-header .logo span {
+    display: none !important;
+  }
+}
+
+body.mobile-menu-open #site-header {
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  left: 0 !important;
+  z-index: 1200 !important;
+}
+
+body.mobile-menu-open .sos-btn,
+body.mobile-menu-open .back-to-top,
+body.mobile-menu-open #chat-toggle-btn,
+body.chat-panel-open #chat-toggle-btn {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.mobile-menu.open {
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 1080px) {
+  body.a11y-panel-open .sos-btn,
+  body.a11y-panel-open .back-to-top,
+  body.a11y-panel-open #chat-toggle-btn,
+  body.site-search-open .sos-btn,
+  body.site-search-open .back-to-top,
+  body.site-search-open #chat-toggle-btn {
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+
