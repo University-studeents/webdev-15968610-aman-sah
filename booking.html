@@ -1,0 +1,1267 @@
+﻿<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Demonstration | WellNest</title>
+  <meta name="description" content="Try the WellNest booking demo. No real appointment is reserved, sent or confirmed; service and availability details are sample data." />
+  <meta name="theme-color" content="#183B2B" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <meta property="og:title" content="Booking Demonstration | WellNest" />
+  <meta property="og:description" content="Try the WellNest booking demo. No real appointment is reserved, sent or confirmed; service and availability details are sample data." />
+  <meta property="og:image" content="images/hero-reception.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/wellnest-fixes.css" />
+  <script defer src="js/app.js"></script>
+  <style>
+    /* -- Custom Calendar ----------------------------------- */
+    .cal-wrap {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      user-select: none;
+    }
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: #fff;
+      padding: .9rem 1.25rem;
+    }
+    .cal-header h4 {
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .cal-nav {
+      background: rgba(255,255,255,.2);
+      border: none;
+      color: #fff;
+      width: 2rem;
+      height: 2rem;
+      border-radius: .5rem;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .18s;
+    }
+    .cal-nav:hover { background: rgba(255,255,255,.35); }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      padding: .75rem;
+    }
+    .cal-day-name {
+      text-align: center;
+      font-size: .7rem;
+      font-weight: 700;
+      color: var(--muted-fg);
+      padding: .3rem 0;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .cal-day {
+      text-align: center;
+      padding: .5rem .2rem;
+      border-radius: .6rem;
+      font-size: .88rem;
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background .15s, color .15s, transform .15s;
+      color: var(--fg);
+      border: 1.5px solid transparent;
+      background: transparent;
+    }
+    .cal-day:hover:not(.cal-disabled):not(.cal-selected):not(.cal-empty) {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-light);
+      transform: scale(1.08);
+    }
+    .cal-day.cal-today {
+      border-color: var(--primary-light);
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .cal-day.cal-selected {
+      background: var(--primary);
+      color: #fff !important;
+      font-weight: 700;
+      border-color: var(--primary-dark);
+      transform: scale(1.08);
+      box-shadow: 0 4px 12px hsla(152,38%,40%,.35);
+    }
+    .cal-day.cal-disabled {
+      color: var(--border);
+      cursor: not-allowed;
+    }
+    .cal-day.cal-empty { cursor: default; }
+
+    /* -- Time slots ---------------------------------------- */
+    .time-slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: .6rem;
+      margin-top: .75rem;
+    }
+    .time-slot {
+      padding: .55rem .4rem;
+      border: 1.5px solid var(--border);
+      border-radius: .75rem;
+      background: var(--card);
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--fg);
+      cursor: pointer;
+      text-align: center;
+      transition: background .18s, color .18s, border-color .18s, transform .18s;
+    }
+    .time-slot:hover:not(.time-taken) {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-light);
+      transform: translateY(-2px);
+    }
+    .time-slot.time-selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary-dark);
+      box-shadow: 0 4px 12px hsla(152,38%,40%,.3);
+      transform: translateY(-2px);
+    }
+    .time-slot.time-taken {
+      background: var(--muted);
+      color: var(--border);
+      cursor: not-allowed;
+      pointer-events: none;
+      opacity: 0.45;
+      text-decoration: line-through;
+    }
+    .cal-selected-display {
+      background: var(--primary-soft);
+      border: 1.5px solid var(--primary-light);
+      border-radius: var(--radius);
+      padding: .6rem 1rem;
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 1.25rem;
+      display: none;
+    }
+    .dark .cal-selected-display {
+      color: var(--fg);
+    }
+    @media (max-width: 480px) {
+      .time-slots { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* -- Icon-Box Stepper ---------------------------------- */
+    .stepper-new {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      max-width: 520px;
+      margin: 2rem auto 0;
+      padding: 0 1rem;
+    }
+    .step-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      flex: 1;
+      position: relative;
+      background: transparent;
+      border: 0;
+      padding: .25rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .step-item:disabled {
+      cursor: default;
+    }
+    .step-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: 1.5rem;
+      left: 50%;
+      width: 100%;
+      height: 2px;
+      background: var(--border);
+      z-index: 0;
+    }
+    .step-item.done:not(:last-child)::after {
+      background: var(--primary);
+    }
+    .stepper-progress-meta {
+      max-width: 520px;
+      margin: .9rem auto 0;
+      padding: 0 1rem;
+    }
+    .stepper-progress-text {
+      text-align: center;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--muted-fg);
+      margin-bottom: .45rem;
+    }
+    .stepper-progress-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--muted);
+      overflow: hidden;
+    }
+    .stepper-progress-fill {
+      height: 100%;
+      width: 25%;
+      border-radius: 999px;
+      background: var(--primary);
+      transition: width .25s ease;
+    }
+    .summary-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      margin-bottom: .5rem;
+    }
+    .summary-edit-btn {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-light);
+      border-radius: 999px;
+      padding: .25rem .7rem;
+      font-size: .78rem;
+      font-weight: 700;
+      min-height: 32px;
+    }
+    .summary-edit-btn:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+    .demo-confirm-banner {
+      border: 1.5px solid var(--primary-light);
+      background: var(--primary-soft);
+      color: var(--fg);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.25rem;
+      font-size: .9rem;
+    }
+    .step-icon-box {
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: .6rem;
+      background: var(--muted);
+      border: 1.5px solid var(--border);
+      color: var(--muted-fg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      position: relative;
+      z-index: 1;
+      transition: all .3s;
+    }
+    .step-item.active .step-icon-box,
+    .step-item.done .step-icon-box {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .step-item.active .step-icon-box {
+      box-shadow: 0 4px 12px hsla(152,38%,40%,.3);
+    }
+    .step-label {
+      font-size: .72rem;
+      font-weight: 600;
+      color: var(--muted-fg);
+    }
+    .step-item.active .step-label {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* -- Two-column booking layout ------------------------- */
+    .booking-layout {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 2rem;
+      align-items: start;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    @media (max-width: 860px) {
+      .booking-layout { grid-template-columns: 1fr; }
+    }
+    .booking-main-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 2rem 2.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .booking-sidebar-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 5.5rem;
+    }
+    .booking-sidebar-card h3 {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: 1.05rem;
+      margin-bottom: 1.25rem;
+      color: var(--fg);
+    }
+    .info-icon-box {
+      width: 1.8rem;
+      height: 1.8rem;
+      background: hsl(210,80%,92%);
+      color: hsl(210,80%,40%);
+      border-radius: .35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .85rem;
+      font-weight: 800;
+      font-style: normal;
+      flex-shrink: 0;
+    }
+    .booking-info-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+    }
+    .booking-info-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: .5rem;
+      font-size: .87rem;
+      color: var(--fg);
+      line-height: 1.45;
+    }
+    .info-check {
+      width: 1.1rem;
+      height: 1.1rem;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .58rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: .2rem;
+    }
+    .booking-phone-box {
+      background: var(--bg-alt);
+      border-radius: .75rem;
+      padding: .85rem 1rem;
+      font-size: .85rem;
+      color: var(--muted-fg);
+      line-height: 1.55;
+    }
+    .booking-phone-box strong { color: var(--fg); }
+
+    /* -- YOUR SELECTION summary panel --------------------- */
+    .sel-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 1.4rem 0;
+    }
+    .sel-label {
+      font-size: .62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--muted-fg);
+      margin-bottom: .85rem;
+    }
+    .sel-service-row {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      background: var(--muted);
+      border-radius: .65rem;
+      padding: .55rem .85rem;
+      margin-bottom: .55rem;
+    }
+    .sel-service-emoji { font-size: 1.1rem; }
+    .sel-service-name {
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--fg);
+    }
+    .sel-meta-row {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      font-size: .88rem;
+      color: var(--fg);
+      padding: .2rem 0;
+      margin-top: .3rem;
+    }
+    .sel-meta-row .sel-icon { font-size: 1rem; }
+
+    /* -- Service Selection Cards --------------------------- */
+    .service-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .75rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 560px) {
+      .service-cards-grid { grid-template-columns: 1fr; }
+    }
+    .service-card-select {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      padding: 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: .85rem;
+      background: var(--card);
+      cursor: pointer;
+      transition: border-color .2s, box-shadow .2s, background .2s;
+      position: relative;
+      text-align: left;
+      width: 100%;
+    }
+    .service-card-select:hover {
+      border-color: var(--primary-light);
+      box-shadow: 0 2px 10px hsla(152,38%,40%,.1);
+    }
+    .service-card-select.selected {
+      border-color: var(--primary);
+      background: hsl(152,35%,97%);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .dark .service-card-select.selected { background: hsl(152,30%,13%); }
+    .service-card-select input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .service-card-select:focus-within {
+      outline: 3px solid var(--primary);
+      outline-offset: 3px;
+    }
+    .svc-emoji {
+      font-size: 1.4rem;
+      width: 2.4rem;
+      height: 2.4rem;
+      background: var(--muted);
+      border-radius: .5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .svc-text { flex: 1; min-width: 0; }
+    .svc-text strong {
+      display: block;
+      font-size: .88rem;
+      font-weight: 700;
+      color: var(--fg);
+      margin-bottom: .15rem;
+    }
+    .svc-text span {
+      display: block;
+      font-size: .78rem;
+      color: var(--muted-fg);
+      line-height: 1.4;
+    }
+    .svc-check {
+      width: 1.3rem;
+      height: 1.3rem;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: .65rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .service-card-select.selected .svc-check { display: flex; }
+
+    /* -- Selected service mini-card (step 2 banner) -------- */
+    .selected-svc-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: .85rem;
+      padding: .85rem 1.1rem;
+      margin-bottom: 1.5rem;
+    }
+    .selected-svc-left {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .selected-svc-emoji {
+      width: 2.2rem;
+      height: 2.2rem;
+      background: var(--primary-soft);
+      border-radius: .5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .selected-svc-info strong {
+      display: block;
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--fg);
+      line-height: 1.3;
+    }
+    .selected-svc-info span {
+      font-size: .75rem;
+      color: var(--muted-fg);
+    }
+    .change-svc-btn {
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-light);
+      border-radius: 2rem;
+      padding: .32rem .85rem;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: background .18s;
+      font-family: var(--font-body);
+    }
+    .change-svc-btn:hover { background: var(--primary-light); color: #fff; }
+  </style>
+</head>
+<body class="booking-page subpage-shell homepage-hero">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- HEADER -->
+  <header id="site-header">
+    <nav>
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Community WellNest Logo" style="height:48px; width:auto; vertical-align:middle;" width="1024" height="1024" />
+        <span style="margin-left: 0.5em; vertical-align:middle; font-weight: bold; font-size: 1.2em;">WellNest</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="volunteering.html">Volunteer</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="job-seekers.html">Job Seekers</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-btn" id="theme-btn" aria-label="Toggle dark mode">🌙</button>
+        <a class="nav-book" href="booking.html" aria-current="page">Booking Demo</a>
+        <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="events.html">Events</a>      <a href="volunteering.html">Volunteer</a>
+      <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+      <a href="job-seekers.html">Job Seekers</a>
+          <a href="booking.html" class="mobile-book-btn">Booking Demo</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="wellnest-split-hero integrated-hero" aria-labelledby="hero-title">
+      <div class="split-hero-content">
+        <span class="split-hero-label">BOOKING DEMONSTRATION</span>
+        <h1 id="hero-title">Try a Booking Demo.</h1>
+        <p>Explore a sample session, choose a date and time, and review the demonstration flow.</p>
+      </div>
+      <div class="split-hero-image">
+        <img src="images/hero-reception.jpg" alt="People writing notes beside a laptop at a meeting table" loading="eager" fetchpriority="high" decoding="async" width="1920" height="1281" />
+      </div>
+    </section>
+
+    <section class="section container padding-top-0">
+      <p role="note" style="max-width:860px;margin:0 auto;padding:1rem 1.2rem;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--muted-fg)"><strong>Demonstration only:</strong> Service choices, dates and time slots are examples. No real reservation is created or sent. Costs, eligibility and referral requirements are not verified, and no verified contact details are available. You do not need to enter personal details; your choices are not saved or sent.</p>
+    </section>
+
+    <section class="section container padding-top-0">
+      <div class="stepper-new" id="stepper-wrap" role="navigation" aria-label="Booking steps">
+        <button type="button" class="step-item active" id="stepper-1" data-step="1" aria-current="step">
+          <span class="step-icon-box" aria-hidden="true">📋</span>
+          <span class="step-label">Service</span>
+        </button>
+        <button type="button" class="step-item" id="stepper-2" data-step="2" disabled>
+          <span class="step-icon-box" aria-hidden="true">📅</span>
+          <span class="step-label">When</span>
+        </button>
+        <button type="button" class="step-item" id="stepper-3" data-step="3" disabled>
+          <span class="step-icon-box" aria-hidden="true">ℹ️</span>
+          <span class="step-label">Privacy</span>
+        </button>
+        <button type="button" class="step-item" id="stepper-4" data-step="4" disabled>
+          <span class="step-icon-box" aria-hidden="true">✓</span>
+          <span class="step-label">Review</span>
+        </button>
+      </div>
+      <div class="stepper-progress-meta">
+        <p class="stepper-progress-text" id="stepper-progress-text" aria-live="polite">Step 1 of 4: Choose a Session</p>
+        <div class="stepper-progress-track" aria-hidden="true">
+          <div class="stepper-progress-fill" id="stepper-progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="booking-layout">
+        <div class="booking-main-card">
+
+          <div class="booking-step" id="step-1">
+            <h2 id="service-question" style="margin-bottom:.4rem;">Choose a Session</h2>
+            <p style="color: var(--muted-fg); margin-bottom: 1.5rem; font-size:.92rem;">Choose a sample service type for the demonstration; no real service or availability is confirmed.</p>
+
+            <div class="service-cards-grid" role="radiogroup" aria-labelledby="service-question" aria-describedby="error-service">
+              <label class="service-card-select" onclick="selectServiceCard(this)">
+                <input type="radio" name="service" value="Counselling Session" aria-describedby="error-service" required />
+                <div class="svc-emoji" aria-hidden="true">💬</div>
+                <div class="svc-text">
+                  <strong>Counselling Session</strong>
+                  <span>One-to-one talking sessions</span>
+                </div>
+                <div class="svc-check" aria-hidden="true">✓</div>
+              </label>
+              <label class="service-card-select" onclick="selectServiceCard(this)">
+                <input type="radio" name="service" value="Yoga Class" aria-describedby="error-service" />
+                <div class="svc-emoji" aria-hidden="true">🧘</div>
+                <div class="svc-text">
+                  <strong>Yoga Class</strong>
+                  <span>Guided stretching and breathing</span>
+                </div>
+                <div class="svc-check" aria-hidden="true">✓</div>
+              </label>
+              <label class="service-card-select" onclick="selectServiceCard(this)">
+                <input type="radio" name="service" value="Pilates Class" aria-describedby="error-service" />
+                <div class="svc-emoji" aria-hidden="true">🤸</div>
+                <div class="svc-text">
+                  <strong>Pilates Class</strong>
+                  <span>Core strength &amp; flexibility</span>
+                </div>
+                <div class="svc-check" aria-hidden="true">✓</div>
+              </label>
+              <label class="service-card-select" onclick="selectServiceCard(this)">
+                <input type="radio" name="service" value="Skills Workshop" aria-describedby="error-service" />
+                <div class="svc-emoji" aria-hidden="true">🛠️</div>
+                <div class="svc-text">
+                  <strong>Skills Workshop</strong>
+                  <span>CV writing and digital skills</span>
+                </div>
+                <div class="svc-check" aria-hidden="true">✓</div>
+              </label>
+              <label class="service-card-select" onclick="selectServiceCard(this)">
+                <input type="radio" name="service" value="Group Activity" aria-describedby="error-service" />
+                <div class="svc-emoji" aria-hidden="true">🤝</div>
+                <div class="svc-text">
+                  <strong>Group Activity</strong>
+                  <span>Walks, crafts and social groups</span>
+                </div>
+                <div class="svc-check" aria-hidden="true">✓</div>
+              </label>
+              <label class="service-card-select" onclick="selectServiceCard(this)">
+                <input type="radio" name="service" value="Consultation" aria-describedby="error-service" />
+                <div class="svc-emoji" aria-hidden="true">👥</div>
+                <div class="svc-text">
+                  <strong>Consultation</strong>
+                  <span>Housing, benefits and general advice</span>
+                </div>
+                <div class="svc-check" aria-hidden="true">✓</div>
+              </label>
+            </div>
+
+            <p id="error-service" class="error-msg" role="alert" style="display:none;"></p>
+
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+              <button type="button" class="btn btn-muted" onclick="prevStep()" style="flex: 1;" disabled>← Back</button>
+              <button type="button" class="btn btn-primary" onclick="nextStep()" style="flex: 1;">Next →</button>
+            </div>
+          </div>
+
+          <div class="booking-step" id="step-2" hidden>
+            <h2 style="margin-bottom:.4rem;">Pick a Date &amp; Time</h2>
+            <p style="color:var(--muted-fg);margin-bottom:1.5rem;">Choose a sample date and time to preview the demo; these are not real appointment slots.</p>
+
+            <!-- Selected service mini-card -->
+            <div id="selected-service-note" class="selected-svc-banner" style="display:none;">
+              <div class="selected-svc-left">
+                <div class="selected-svc-emoji" id="selected-svc-emoji" aria-hidden="true">🗓️</div>
+                <div class="selected-svc-info">
+                  <strong id="selected-service-name">—</strong>
+                  <span>Selected session</span>
+                </div>
+              </div>
+              <button type="button" id="change-service-link" class="change-svc-btn">✎ Change</button>
+            </div>
+
+            <!-- Date input + calendar toggle -->
+            <div class="form-group">
+              <label for="date-display" style="font-weight:600;font-size:.92rem;display:block;margin-bottom:.6rem;">Select Date <span aria-hidden="true">*</span></label>
+              <div style="display:flex;gap:.5rem;align-items:center;">
+                <input type="text" id="date-display" placeholder="DD / MM / YYYY" class="form-input"
+                  style="flex:1;letter-spacing:.05em;"
+                  maxlength="14" autocomplete="off" aria-describedby="error-date" />
+                <button type="button" id="cal-toggle-btn" aria-label="Open calendar"
+                  aria-controls="cal-dropdown" aria-expanded="false"
+                  style="width:2.8rem;height:2.8rem;border-radius:.75rem;background:var(--primary);border:none;
+                         color:#fff;font-size:1.1rem;cursor:pointer;flex-shrink:0;
+                         transition:background .2s,transform .2s;display:flex;align-items:center;justify-content:center;">
+                  📅
+                </button>
+              </div>
+              <input type="hidden" id="date" name="date" />
+              <p id="error-date" class="error-msg" role="alert" style="display:none;color:var(--destructive);font-size:.85rem;margin-top:.4rem;"></p>
+            </div>
+
+            <!-- Calendar dropdown -->
+            <div id="cal-dropdown" style="display:none;margin-top:.5rem;">
+              <div class="cal-wrap">
+                <div class="cal-header">
+                  <button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month">&#8249;</button>
+                  <h3 id="cal-title" aria-live="polite"></h3>
+                  <button type="button" class="cal-nav" id="cal-next" aria-label="Next month">&#8250;</button>
+                </div>
+                <div class="cal-grid" id="cal-grid" role="group" aria-label="Choose a date"></div>
+              </div>
+            </div>
+
+            <div class="cal-selected-display" id="cal-selected-display" style="margin-top:.75rem;">
+              📅 <span id="cal-selected-text"></span>
+            </div>
+
+            <!-- Time Slots -->
+            <div style="margin-top:1.5rem;">
+              <label style="font-weight:600;font-size:.92rem;display:block;margin-bottom:.75rem;">Select a Time <span aria-hidden="true">*</span></label>
+              <div class="time-slots" id="time-slots" role="group" aria-label="Sample appointment times for demonstration">
+                <button type="button" class="time-slot" data-time="9:00 AM" aria-pressed="false">9:00 AM</button>
+                <button type="button" class="time-slot" data-time="10:00 AM" aria-pressed="false">10:00 AM</button>
+                <button type="button" class="time-slot" data-time="11:00 AM" aria-pressed="false">11:00 AM</button>
+                <button type="button" class="time-slot time-taken" data-time="12:00 PM" aria-pressed="false" disabled>12:00 PM</button>
+                <button type="button" class="time-slot" data-time="2:00 PM" aria-pressed="false">2:00 PM</button>
+                <button type="button" class="time-slot" data-time="3:00 PM" aria-pressed="false">3:00 PM</button>
+                <button type="button" class="time-slot" data-time="4:00 PM" aria-pressed="false">4:00 PM</button>
+                <button type="button" class="time-slot" data-time="6:00 PM" aria-pressed="false">6:00 PM</button>
+                <button type="button" class="time-slot" data-time="7:00 PM" aria-pressed="false">7:00 PM</button>
+              </div>
+              <input type="hidden" id="time" name="time" />
+              <p id="error-time" class="error-msg" role="alert" style="display:none;color:var(--destructive);font-size:.85rem;margin-top:.4rem;"></p>
+            </div>
+
+            <div style="display:flex;gap:1rem;margin-top:2rem;">
+              <button type="button" class="btn btn-muted" onclick="prevStep()" style="flex:1;">← Back</button>
+              <button type="button" class="btn btn-primary" onclick="nextStep()" style="flex:1;">Next →</button>
+            </div>
+          </div>
+
+          <div class="booking-step" id="step-3" hidden>
+            <h2 style="margin-bottom:.4rem;">No personal details needed</h2>
+            <p style="color: var(--muted-fg); margin-bottom: 2rem;">This is a university website prototype, not a live healthcare or community support provider. Continue to review the sample session. No name, contact or health information is needed.</p>
+
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+              <button type="button" class="btn btn-muted" onclick="prevStep()" style="flex: 1;">← Back</button>
+              <button type="button" class="btn btn-primary" onclick="nextStep()" style="flex: 1;">Review →</button>
+            </div>
+          </div>
+
+          <div class="booking-step" id="step-4" hidden>
+            <h2 style="margin-bottom:.4rem;">Review &amp; Confirm</h2>
+            <p style="color: var(--muted-fg); margin-bottom: 2rem;">Please check your booking details below.</p>
+
+            <div class="summary-box">
+              <div class="summary-section-head">
+                <h3>Booking Summary</h3>
+                <button type="button" class="summary-edit-btn" data-edit-step="1">Edit session</button>
+              </div>
+              <div class="summary-grid">
+                <div>
+                  <span>Session</span>
+                  <strong id="review-service">—</strong>
+                </div>
+                <div>
+                  <span>Date</span>
+                  <strong id="review-date">—</strong>
+                </div>
+                <div>
+                  <span>Time</span>
+                  <strong id="review-time">—</strong>
+                </div>
+              </div>
+              <div style="margin-top: .75rem;">
+                <button type="button" class="summary-edit-btn" data-edit-step="2">Edit date &amp; time</button>
+              </div>
+              <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+                <div class="summary-section-head">
+                  <span style="font-weight:700;color:var(--fg);">Privacy</span>
+                </div>
+                <p>No personal details are requested, saved or sent by this demo.</p>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+              <button type="button" class="btn btn-muted" onclick="prevStep()" style="flex: 1;">← Back</button>
+              <button type="button" class="btn btn-primary" onclick="submitBooking()" style="flex: 1;">Complete Demo Booking</button>
+            </div>
+            <p class="form-demo-note" role="note">This is a demonstration booking. No appointment will be sent or confirmed.</p>
+          </div>
+
+          <div class="booking-step" id="step-confirmation" hidden>
+            <h2 style="margin-bottom:.4rem;">Demo Booking Complete</h2>
+            <p style="color: var(--muted-fg); margin-bottom: 1.25rem;">Thank you for trying the WellNest booking flow.</p>
+
+            <div class="demo-confirm-banner" role="status" aria-live="polite">
+              <strong>Demonstration only:</strong> No real reservation has been made. This demo did not request or save personal details.
+            </div>
+
+            <div class="summary-box">
+              <h3>Demo Summary</h3>
+              <div class="summary-grid">
+                <div>
+                  <span>Session</span>
+                  <strong id="confirm-service">—</strong>
+                </div>
+                <div>
+                  <span>Date</span>
+                  <strong id="confirm-date">—</strong>
+                </div>
+                <div>
+                  <span>Time</span>
+                  <strong id="confirm-time">—</strong>
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary" id="demo-reset-btn" style="flex: 1;">Book Another Demo Session</button>
+              <a href="events.html" class="btn btn-muted" style="flex: 1; text-align: center;">Back to Events</a>
+            </div>
+          </div>
+
+        </div>
+
+        <aside class="booking-sidebar-card fade-up">
+          <h3>
+            <span class="info-icon-box" aria-hidden="true">i</span>
+            Before You Book
+          </h3>
+          <ul class="booking-info-list">
+            <li><span class="info-check" aria-hidden="true">✓</span>No service costs or availability are verified</li>
+            <li><span class="info-check" aria-hidden="true">✓</span>Eligibility and referral requirements have not been verified</li>
+            <li><span class="info-check" aria-hidden="true">✓</span>Cancellation policies vary; confirm them with a provider</li>
+            <li><span class="info-check" aria-hidden="true">✓</span>No verified first-visit support information is available</li>
+            <li><span class="info-check" aria-hidden="true">✓</span>Confidentiality arrangements have not been verified</li>
+          </ul>
+          <div class="booking-phone-box">
+            No verified contact details or real booking channel are available for this prototype.
+          </div>
+
+          <!-- Live selection summary -->
+          <div id="sidebar-selection" style="display:none;">
+            <hr class="sel-divider" />
+            <p class="sel-label">Your Selection</p>
+            <div id="sel-service-row" class="sel-service-row" style="display:none;">
+              <span id="sel-service-emoji" class="sel-service-emoji" aria-hidden="true">🛠️</span>
+              <span id="sel-service-name" class="sel-service-name">—</span>
+            </div>
+            <div id="sel-date-row" class="sel-meta-row" style="display:none;">
+              <span class="sel-icon" aria-hidden="true">📅</span>
+              <span id="sel-date-text">—</span>
+            </div>
+            <div id="sel-time-row" class="sel-meta-row" style="display:none;">
+              <span class="sel-icon" aria-hidden="true">⏰</span>
+              <span id="sel-time-text">—</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div class="page-tools" role="group" aria-label="Page actions">
+    <button class="sos-btn" type="button" onclick="showSOS()" aria-label="Get urgent help">
+      <span class="sos-icon" aria-hidden="true">SOS</span>
+      URGENT HELP
+    </button>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">↑</button>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="Community WellNest logo" style="height:36px;width:auto;" loading="lazy" decoding="async" width="1024" height="1024" />
+          <span>WellNest</span>
+        </div>
+        <p>This is a university website prototype, not a live healthcare or community support provider. Service and contact details are examples and are not verified.</p>
+        <p class="footer-note">Forms and chat are demos, not real contact channels. Their entries are not saved or sent. Theme and accessibility preferences are saved in this browser when available.</p>
+        <p class="footer-note">This prototype is in English only. It has no built-in translation or interpreter feature.</p>
+        <p class="footer-note">This site loads fonts from Google, which may receive basic connection information.</p>
+      </div>
+
+      <div>
+        <h2>Navigate</h2>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+          <a href="events.html">Events</a>
+      <a href="volunteering.html">Volunteer</a>
+      <a href="news.html">News</a>
+          <a href="contact.html">Contact</a>
+          <a href="job-seekers.html">Job Seekers</a>
+        </div>
+      </div>
+
+      <div>
+        <h2>Contact</h2>
+        <div class="footer-contact">
+          <p>No verified address, phone number or email is available for this prototype.</p></div>
+
+        <h2 class="mt-lg">Help</h2>
+        <div class="footer-contact">
+          <p>Use the urgent help button for immediate guidance.</p>
+          <p>The contact form is a demonstration; it does not send a message.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">© 2026 WellNest. All rights reserved.</div>
+  </footer>
+
+  <script>
+    /* -- Calendar State ---------------------------------------- */
+    function formatISODate(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    const CAL = (function () {
+      const today      = new Date();
+      let viewYear     = today.getFullYear();
+      let viewMonth    = today.getMonth();
+      let selectedDate = null;
+      let isOpen       = false;
+
+      const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const DAYS   = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+      function render() {
+        document.getElementById('cal-title').textContent = MONTHS[viewMonth] + ' ' + viewYear;
+        const grid = document.getElementById('cal-grid');
+        grid.innerHTML = '';
+
+        DAYS.forEach(d => {
+          const el = document.createElement('span');
+          el.className   = 'cal-day-name';
+          el.textContent = d;
+          grid.appendChild(el);
+        });
+
+        const firstDay     = new Date(viewYear, viewMonth, 1).getDay();
+        const daysInMonth  = new Date(viewYear, viewMonth + 1, 0).getDate();
+        const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+        for (let i = 0; i < firstDay; i++) {
+          const el = document.createElement('div');
+          el.className = 'cal-day cal-empty';
+          grid.appendChild(el);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const date = new Date(viewYear, viewMonth, d);
+          const el   = document.createElement('button');
+          el.type = 'button';
+          el.className   = 'cal-day';
+          el.textContent = d;
+          el.setAttribute('aria-label', date.toLocaleDateString('en-GB', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+          }));
+
+          const isPast   = date < todayMidnight;
+          const isSunday = date.getDay() === 0;
+
+          if (isPast || isSunday) {
+            el.classList.add('cal-disabled');
+            el.disabled = true;
+          } else {
+            if (date.toDateString() === today.toDateString()) el.classList.add('cal-today');
+            const isSelected = selectedDate && date.toDateString() === selectedDate.toDateString();
+            if (isSelected) el.classList.add('cal-selected');
+            el.setAttribute('aria-pressed', String(Boolean(isSelected)));
+            el.addEventListener('click', () => pickDate(date));
+          }
+          grid.appendChild(el);
+        }
+      }
+
+      function clearSelection() {
+        selectedDate = null;
+        render();
+      }
+
+      function pickDate(date) {
+        selectedDate = date;
+        viewYear  = date.getFullYear();
+        viewMonth = date.getMonth();
+
+        /* ISO value for validation */
+        document.getElementById('date').value = formatISODate(date);
+
+        /* Pretty text in the text input */
+        const dd   = String(date.getDate()).padStart(2,'0');
+        const mm   = String(date.getMonth() + 1).padStart(2,'0');
+        const yyyy = date.getFullYear();
+        document.getElementById('date-display').value = dd + ' / ' + mm + ' / ' + yyyy;
+
+        /* Confirmation bar */
+        const prettyFull = date.toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+        document.getElementById('cal-selected-text').textContent = prettyFull;
+        const disp = document.getElementById('cal-selected-display');
+        disp.style.display = 'block';
+
+        /* Hide error */
+        document.getElementById('error-date').style.display = 'none';
+
+        /* Close calendar after selection */
+        close();
+        render();
+        document.getElementById('date-display').focus();
+        if (typeof updateSidebarSelection === 'function') updateSidebarSelection();
+      }
+
+      function open() {
+        isOpen = true;
+        document.getElementById('cal-dropdown').style.display = 'block';
+        const toggle = document.getElementById('cal-toggle-btn');
+        toggle.style.background = 'var(--secondary)';
+        toggle.setAttribute('aria-expanded', 'true');
+        render();
+      }
+
+      function close() {
+        isOpen = false;
+        document.getElementById('cal-dropdown').style.display = 'none';
+        const toggle = document.getElementById('cal-toggle-btn');
+        toggle.style.background = 'var(--primary)';
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+
+      function toggle() { isOpen ? close() : open(); }
+
+      /* Jump calendar to a specific month/year */
+      function jumpTo(y, m) {
+        viewYear  = y;
+        viewMonth = m;
+        render();
+      }
+
+      function reset() {
+        selectedDate = null;
+        viewYear = today.getFullYear();
+        viewMonth = today.getMonth();
+        render();
+      }
+
+      return { toggle, open, close, pickDate, clearSelection, getSelected: () => selectedDate, jumpTo, reset };
+    })();
+    window.resetBookingCalendar = CAL.reset;
+
+    /* -- Calendar nav buttons ------------------------------- */
+    document.getElementById('cal-prev').addEventListener('click', () => {
+      const title = document.getElementById('cal-title').textContent;
+      const [mName, y] = title.split(' ');
+      const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      let m = MONTHS.indexOf(mName);
+      m--; let yr = +y;
+      if (m < 0) { m = 11; yr--; }
+      CAL.jumpTo(yr, m);
+    });
+
+    document.getElementById('cal-next').addEventListener('click', () => {
+      const title = document.getElementById('cal-title').textContent;
+      const [mName, y] = title.split(' ');
+      const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      let m = MONTHS.indexOf(mName);
+      m++; let yr = +y;
+      if (m > 11) { m = 0; yr++; }
+      CAL.jumpTo(yr, m);
+    });
+
+    document.getElementById('cal-toggle-btn').addEventListener('click', () => CAL.toggle());
+
+    /* -- Typed date input ----------------------------------- */
+    document.getElementById('date-display').addEventListener('input', function () {
+      /* Auto-insert separators */
+      let raw = this.value.replace(/\D/g,'');
+      if (raw.length > 2 && raw.length <= 4)  raw = raw.slice(0,2) + ' / ' + raw.slice(2);
+      else if (raw.length > 4)                 raw = raw.slice(0,2) + ' / ' + raw.slice(2,4) + ' / ' + raw.slice(4,8);
+      this.value = raw;
+
+      /* Only parse when fully typed (8 digits) */
+      const digits = this.value.replace(/\D/g,'');
+      if (digits.length === 8) {
+        const dd   = parseInt(digits.slice(0,2), 10);
+        const mm   = parseInt(digits.slice(2,4), 10) - 1;
+        const yyyy = parseInt(digits.slice(4,8), 10);
+        const date = new Date(yyyy, mm, dd);
+        const today = new Date();
+        const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+        if (
+          date.getFullYear() === yyyy &&
+          date.getMonth()    === mm   &&
+          date.getDate()     === dd   &&
+          date >= todayMid            &&
+          date.getDay()      !== 0
+        ) {
+          CAL.pickDate(date);
+        } else {
+          document.getElementById('date').value = '';
+          document.getElementById('cal-selected-display').style.display = 'none';
+          CAL.clearSelection();
+          if (typeof updateSidebarSelection === 'function') updateSidebarSelection();
+        }
+      } else {
+        document.getElementById('date').value = '';
+        document.getElementById('cal-selected-display').style.display = 'none';
+        CAL.clearSelection();
+        if (typeof updateSidebarSelection === 'function') updateSidebarSelection();
+      }
+    });
+
+    /* Close calendar when clicking outside */
+    document.addEventListener('click', function(e) {
+      const dropdown = document.getElementById('cal-dropdown');
+      const btn      = document.getElementById('cal-toggle-btn');
+      if (dropdown.style.display === 'block' && !dropdown.contains(e.target) && e.target !== btn) {
+        CAL.close();
+      }
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && document.getElementById('cal-dropdown').style.display === 'block') {
+        CAL.close();
+        document.getElementById('cal-toggle-btn').focus();
+      }
+    });
+
+    /* -- Time Slot Picker ----------------------------------- */
+    document.querySelectorAll('.time-slot:not(.time-taken)').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.time-slot').forEach(b => {
+          b.classList.remove('time-selected');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('time-selected');
+        btn.setAttribute('aria-pressed', 'true');
+        document.getElementById('time').value = btn.dataset.time;
+        document.getElementById('error-time').style.display = 'none';
+        if (typeof updateSidebarSelection === 'function') updateSidebarSelection();
+      });
+    });
+
+    /* -- Service Card Selection ----------------------------- */
+    function selectServiceCard(el) {
+      document.querySelectorAll('.service-card-select').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      updateSidebarSelection();
+    }
+    window.selectServiceCard = selectServiceCard;
+
+    /* -- Live Sidebar Selection Summary -------------------- */
+    function updateSidebarSelection() {
+      const panel      = document.getElementById('sidebar-selection');
+      const checkedRad = document.querySelector('input[name="service"]:checked');
+      const svcRow     = document.getElementById('sel-service-row');
+      const dateRow    = document.getElementById('sel-date-row');
+      const timeRow    = document.getElementById('sel-time-row');
+
+      /* Service */
+      if (checkedRad && svcRow) {
+        const card  = checkedRad.closest('.service-card-select');
+        const emoji = card ? (card.querySelector('.svc-emoji')?.textContent.trim() || '') : '';
+        document.getElementById('sel-service-emoji').textContent = emoji;
+        document.getElementById('sel-service-name').textContent  = checkedRad.value;
+        svcRow.style.display = 'flex';
+        if (panel) panel.style.display = 'block';
+      }
+
+      /* Date */
+      const rawDate = document.getElementById('date')?.value;
+      if (dateRow) {
+        if (rawDate) {
+          const d     = new Date(rawDate + 'T12:00:00');
+          const short = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+          document.getElementById('sel-date-text').textContent = short;
+          dateRow.style.display = 'flex';
+        } else {
+          dateRow.style.display = 'none';
+        }
+      }
+
+      /* Time */
+      const timeVal = document.getElementById('time')?.value;
+      if (timeRow) {
+        if (timeVal) {
+          document.getElementById('sel-time-text').textContent = timeVal;
+          timeRow.style.display = 'flex';
+        } else {
+          timeRow.style.display = 'none';
+        }
+      }
+    }
+    window.updateSidebarSelection = updateSidebarSelection;
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
