@@ -1,0 +1,398 @@
+﻿<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Community Updates &amp; Illustrative Stories | WellNest</title>
+  <meta name="description" content="Browse illustrative community updates and fictional success-story scenarios. No real resident stories or programme announcements are represented." />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <meta name="theme-color" content="#183B2B" />
+  <meta property="og:title" content="Community Updates &amp; Illustrative Stories | WellNest" />
+  <meta property="og:description" content="Browse illustrative community updates and fictional success-story scenarios. No real resident stories or programme announcements are represented." />
+  <meta property="og:image" content="images/hero-community-centre.jpg" />
+  <meta property="og:url" content="https://prayogbhattarai.github.io/community-wellbeing-hub/news.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Community Updates &amp; Illustrative Stories | WellNest" />
+  <meta name="twitter:description" content="Browse illustrative community updates and fictional success-story scenarios. No real resident stories or programme announcements are represented." />
+  <meta name="twitter:image" content="images/hero-community-centre.jpg" />
+  <link rel="canonical" href="https://prayogbhattarai.github.io/community-wellbeing-hub/news.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/wellnest-fixes.css" />
+  <script defer src="js/app.js"></script>
+</head>
+<body class="news-page subpage-shell homepage-hero">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- HEADER -->
+  <header id="site-header">
+    <nav>
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Community WellNest Logo" style="height:48px; width:auto; vertical-align:middle;" width="1024" height="1024" />
+        <span style="margin-left: 0.5em; vertical-align:middle; font-weight: bold; font-size: 1.2em;">WellNest</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="volunteering.html">Volunteer</a></li>
+        <li><a href="news.html" aria-current="page">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="job-seekers.html">Job Seekers</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-btn" id="theme-btn" aria-label="Toggle dark mode">🌙</button>
+        <a class="nav-book" href="booking.html">Book an Activity</a>
+        <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="events.html">Events</a>
+      <a href="volunteering.html">Volunteer</a>
+      <a href="news.html" aria-current="page">News</a>
+      <a href="contact.html">Contact</a>
+      <a href="job-seekers.html">Job Seekers</a>
+          <a href="booking.html" class="mobile-book-btn">Book an Activity</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="wellnest-split-hero integrated-hero" aria-labelledby="hero-title">
+      <div class="split-hero-content">
+        <span class="split-hero-label">LOCAL UPDATES &amp; FEATURES</span>
+        <h1 id="hero-title">Stories from Our Neighbourhood.</h1>
+        <p>Read updates on local classes, seasonal projects and practical tips shared by the hub team.</p>
+      </div>
+      <div class="split-hero-image">
+        <img src="images/hero-community-centre.jpg" alt="A volunteer wearing a volunteer shirt at a community event entrance" loading="eager" fetchpriority="high" decoding="async" width="1920" height="1275" />
+      </div>
+    </section>
+
+    <!-- Latest News -->
+    <section class="section container">
+      <div class="text-center mb-14 fade-up">
+        <h2 class="section-title">Latest News &amp; Community Updates</h2>
+        <p class="section-sub">Announcements, activities, programme updates, volunteer opportunities and wellbeing articles.</p>
+        <p class="section-sub" style="max-width:760px;margin:1rem auto 0;padding:1rem;border:1px solid var(--border);border-radius:14px;background:var(--card);font-size:.9rem"><strong>Prototype content:</strong> Every article, initiative, date and programme detail on this page is an illustrative example, not a confirmed announcement. No real participants, testimonials, achievements or statistics are represented.</p>
+
+        <!-- Filter Buttons -->
+        <div class="filter-buttons" role="group" aria-label="Filter news and success stories by category" style="margin-top:1.5rem;">
+          <button type="button" class="filter-btn active" data-category="all" aria-pressed="true">All News</button>
+          <button type="button" class="filter-btn" data-category="community" aria-pressed="false">Community</button>
+          <button type="button" class="filter-btn" data-category="wellbeing" aria-pressed="false">Wellbeing</button>
+          <button type="button" class="filter-btn" data-category="family" aria-pressed="false">Family</button>
+          <button type="button" class="filter-btn" data-category="success" aria-pressed="false">Success Stories</button>
+          <button type="button" class="filter-btn" data-category="volunteering" aria-pressed="false">Volunteering</button>
+        </div>
+        <p id="story-filter-status" class="visually-hidden" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="grid grid-3 news-grid" id="news-grid">
+
+        <!-- Article 1 -->
+        <article class="news-card fade-up" data-category="community">
+          <img
+            src="images/news-garden.jpg"
+            alt="A garden trowel resting on dark soil"
+            class="news-image"
+            loading="lazy"
+            decoding="async"
+          width="800" height="533" />
+          <div class="tag-row">
+            <span class="tag-badge tag-secondary">Community</span>
+          </div>
+          <h3>Community Garden Announcement</h3>
+          <p class="news-date">Example publication date: <time datetime="2026-11-28">28 November 2026</time></p>
+          <p>An illustrative notice format for a proposed shared garden activity. No date, provider or local session is confirmed.</p>
+          <details class="news-readmore">
+            <summary><span class="read-more-label">Read More</span><span class="close-article-label">Close Article</span></summary>
+            <div class="news-expanded-content">
+              <p>A real announcement should include the organiser, confirmed date, access details and contact route. This example does not advertise an active event.</p>
+              <a href="events.html">Check the prototype events timetable →</a>
+            </div>
+          </details>
+        </article>
+
+        <!-- Article 2 -->
+        <article class="news-card fade-up" data-category="community">
+          <img
+            src="images/service-digital.jpg"
+            alt="People gathered around a laptop during a shared learning activity"
+            class="news-image"
+            loading="lazy"
+            decoding="async"
+          width="800" height="533" />
+          <div class="tag-row">
+            <span class="tag-badge tag-primary">Community</span>
+          </div>
+          <h3>Upcoming Community Learning Initiative</h3>
+          <p class="news-date">Example publication date: <time datetime="2026-11-28">28 November 2026</time></p>
+          <p>A prototype update showing how possible digital and community learning sessions could be introduced. Dates and availability are unconfirmed.</p>
+          <details class="news-readmore">
+            <summary><span class="read-more-label">Read More</span><span class="close-article-label">Close Article</span></summary>
+            <div class="news-expanded-content">
+              <p>Any real programme announcement should state eligibility, cost, venue and registration details after these have been confirmed.</p>
+              <a href="events.html?category=skills">Browse sample learning activities →</a>
+            </div>
+          </details>
+        </article>
+
+        <!-- Article 3 -->
+        <article class="news-card fade-up" data-category="community">
+          <img
+            src="images/community-group.jpg"
+            alt="Community group members placing their hands together"
+            class="news-image"
+            loading="lazy"
+            decoding="async"
+          width="1920" height="1280" />
+          <div class="tag-row">
+            <span class="tag-badge tag-secondary">Community</span>
+          </div>
+          <h3>Neighbourhood Conversation Circle</h3>
+          <p class="news-date">Example publication date: <time datetime="2026-11-28">28 November 2026</time></p>
+          <p>An illustrative community activity update about an informal opportunity to meet neighbours. Times and venue must be confirmed before publication.</p>
+          <details class="news-readmore">
+            <summary><span class="read-more-label">Read More</span><span class="close-article-label">Close Article</span></summary>
+            <div class="news-expanded-content">
+              <p>This sample copy avoids claims about attendance or participant feedback. Check the real organiser for current arrangements.</p>
+              <a href="events.html?category=social">Browse sample social activities →</a>
+            </div>
+          </details>
+        </article>
+
+        <!-- Article 4 -->
+        <article class="news-card fade-up" data-category="family">
+          <img
+            src="images/service-nutrition.jpg"
+            alt="Two people preparing food together in a kitchen"
+            class="news-image"
+            loading="lazy"
+            decoding="async"
+          width="800" height="533" />
+          <div class="tag-row">
+            <span class="tag-badge tag-accent">Family</span>
+          </div>
+          <h3>Family Programme Update: Cooking and Play</h3>
+          <p class="news-date">Example publication date: <time datetime="2026-11-28">28 November 2026</time></p>
+          <p>A prototype family-programme notice featuring shared cooking and play ideas. No session dates, providers or places are confirmed.</p>
+          <details class="news-readmore">
+            <summary><span class="read-more-label">Read More</span><span class="close-article-label">Close Article</span></summary>
+            <div class="news-expanded-content">
+              <p>Families should confirm age suitability, supervision, accessibility, cost and registration details with an actual provider before attending.</p>
+              <a href="services.html?category=family#btn-family">Explore the Family Corner →</a>
+            </div>
+          </details>
+        </article>
+
+        <!-- Article 5 -->
+        <article class="news-card fade-up" data-category="volunteering">
+          <img
+            src="images/volunteering-garden-team.jpg"
+            alt="Two volunteers preparing soil in a raised community garden bed"
+            class="news-image"
+            loading="lazy"
+            decoding="async"
+          width="1920" height="1272" />
+          <div class="tag-row">
+            <span class="tag-badge tag-primary">Volunteering</span>
+          </div>
+          <h3>Volunteering Opportunities: Shared Activities</h3>
+          <p class="news-date">Example publication date: <time datetime="2026-11-28">28 November 2026</time></p>
+          <p>An illustrative opportunity notice for people interested in helping with community activities or a shared garden. Current roles are not confirmed.</p>
+          <details class="news-readmore">
+            <summary><span class="read-more-label">Read More</span><span class="close-article-label">Close Article</span></summary>
+            <div class="news-expanded-content">
+              <p>A real listing should identify the organisation, duties, time commitment, age requirements and any checks before inviting applications.</p>
+              <a href="volunteering.html">Read about volunteering →</a>
+            </div>
+          </details>
+        </article>
+
+        <!-- Article 6 -->
+        <article class="news-card fade-up" data-category="wellbeing">
+          <img
+            src="images/news-yoga.jpg"
+            alt="A person practising a yoga stretch on a mat indoors"
+            class="news-image"
+            loading="lazy"
+            decoding="async"
+          width="800" height="533" />
+          <div class="tag-row">
+            <span class="tag-badge tag-secondary">Wellbeing</span>
+          </div>
+          <h3>Mindful Breaks and Gentle Movement</h3>
+          <p class="news-date">Example publication date: <time datetime="2026-11-28">28 November 2026</time></p>
+          <p>A general wellbeing article-style example about noticing your surroundings and choosing gentle movement that feels comfortable.</p>
+          <details class="news-readmore">
+            <summary><span class="read-more-label">Read More</span><span class="close-article-label">Close Article</span></summary>
+            <div class="news-expanded-content">
+              <p>These ideas are optional and are not medical advice or a claim that an activity treats a health condition.</p>
+              <a href="breathe.html">Try Breathe &amp; mindfulness activities →</a>
+            </div>
+          </details>
+        </article>
+
+      </div>
+
+      <!-- Empty state when filter shows nothing -->
+      <div id="news-empty" hidden style="text-align:center;padding:3rem 1rem;">
+        <p style="font-size:1.1rem;color:var(--muted-fg);">No news items match this filter.</p>
+        <button type="button" id="news-reset" class="filter-btn" style="margin-top:1rem;">View All News</button>
+      </div>
+
+    </section>
+
+    <!-- COMMUNITY SUCCESS STORIES -->
+    <section class="section container padding-top-0" id="success-stories-section" aria-labelledby="success-stories-title">
+      <div class="text-center mb-14 fade-up">
+        <h2 class="section-title" id="success-stories-title">Community Success Stories</h2>
+        <p class="section-sub">Illustrative prototype scenarios only. These are not real residents, testimonials, achievements or participant feedback.</p>
+      </div>
+
+      <div class="grid grid-3 news-grid" id="success-stories-grid">
+        <article class="news-card fade-up" data-category="success">
+          <img src="images/news-mental-health.jpg" alt="Several people resting their hands together against a tree trunk outdoors" class="news-image" loading="lazy" decoding="async" width="800" height="1208" />
+          <div class="tag-row"><span class="tag-badge tag-secondary">Success Story</span><span class="tag-badge tag-accent">Illustrative</span></div>
+          <h3>Community Connections</h3>
+          <p class="news-date">Illustrative date: <time datetime="2026-11-28">28 November 2026</time></p>
+          <p>Fictional scenario: someone tries a neighbourhood activity at their own pace and begins recognising familiar faces.</p>
+          <details class="news-readmore">
+            <summary><span class="read-more-label">Read More</span><span class="close-article-label">Close Article</span></summary>
+            <div class="news-expanded-content"><p>This example is not a real resident account or a claim about a real programme outcome. No person, quote or statistic is represented.</p><a href="events.html?category=social">Explore sample community activities →</a></div>
+          </details>
+        </article>
+
+        <article class="news-card fade-up" data-category="success">
+          <img src="images/service-youth.jpg" alt="Two children taking part in a table activity" class="news-image" loading="lazy" decoding="async" width="800" height="533" />
+          <div class="tag-row"><span class="tag-badge tag-secondary">Success Story</span><span class="tag-badge tag-accent">Illustrative</span></div>
+          <h3>Family Participation</h3>
+          <p class="news-date">Illustrative date: <time datetime="2026-11-28">28 November 2026</time></p>
+          <p>Fictional scenario: a caregiver and child explore a shared cooking or play activity together.</p>
+          <details class="news-readmore">
+            <summary><span class="read-more-label">Read More</span><span class="close-article-label">Close Article</span></summary>
+            <div class="news-expanded-content"><p>This is an invented example, not feedback from an actual family or evidence of a programme result. Real session details require confirmation.</p><a href="services.html?category=family#btn-family">Explore the Family Corner →</a></div>
+          </details>
+        </article>
+
+        <article class="news-card fade-up" data-category="success">
+          <img src="images/service-digital.jpg" alt="People learning together around a laptop" class="news-image" loading="lazy" decoding="async" width="800" height="533" />
+          <div class="tag-row"><span class="tag-badge tag-secondary">Success Story</span><span class="tag-badge tag-accent">Illustrative</span></div>
+          <h3>Skills Development</h3>
+          <p class="news-date">Illustrative date: <time datetime="2026-11-28">28 November 2026</time></p>
+          <p>Fictional scenario: someone explores online tools in a practice session and chooses a next skill to learn.</p>
+          <details class="news-readmore">
+            <summary><span class="read-more-label">Read More</span><span class="close-article-label">Close Article</span></summary>
+            <div class="news-expanded-content"><p>This scenario does not describe a real learner, qualification, job offer or achievement.</p><a href="job-seekers.html">Explore skills and employment support →</a></div>
+          </details>
+        </article>
+
+        <article class="news-card fade-up" data-category="success">
+          <img src="images/volunteering-garden-team.jpg" alt="Volunteers preparing soil for planting in a community garden" class="news-image" loading="lazy" decoding="async" width="1920" height="1272" />
+          <div class="tag-row"><span class="tag-badge tag-secondary">Success Story</span><span class="tag-badge tag-accent">Illustrative</span></div>
+          <h3>Volunteering Together</h3>
+          <p class="news-date">Illustrative date: <time datetime="2026-11-28">28 November 2026</time></p>
+          <p>Fictional scenario: a volunteer helps prepare a shared activity, with tasks arranged around their availability.</p>
+          <details class="news-readmore">
+            <summary><span class="read-more-label">Read More</span><span class="close-article-label">Close Article</span></summary>
+            <div class="news-expanded-content"><p>This example is not a real volunteer profile or report of a contribution. Current roles and requirements must be verified.</p><a href="volunteering.html">Explore volunteering information →</a></div>
+          </details>
+        </article>
+
+        <article class="news-card fade-up" data-category="success">
+          <img src="images/news-yoga.jpg" alt="A person practising a yoga stretch on a mat indoors" class="news-image" loading="lazy" decoding="async" width="800" height="533" />
+          <div class="tag-row"><span class="tag-badge tag-secondary">Success Story</span><span class="tag-badge tag-accent">Illustrative</span></div>
+          <h3>Community Wellbeing</h3>
+          <p class="news-date">Illustrative date: <time datetime="2026-11-28">28 November 2026</time></p>
+          <p>Fictional scenario: a neighbour considers a gentle activity and chooses how much they want to take part.</p>
+          <details class="news-readmore">
+            <summary><span class="read-more-label">Read More</span><span class="close-article-label">Close Article</span></summary>
+            <div class="news-expanded-content"><p>No health improvement, treatment effect or genuine participant feedback is claimed in this example.</p><a href="breathe.html">Explore optional Breathe activities →</a></div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section container padding-top-0">
+      <div class="cta-banner fade-up">
+        <img src="images/hero-community-people.jpg" alt="A group of people sitting together outdoors, looking across a sunlit landscape" loading="lazy" decoding="async" width="1920" height="1080" />
+        <div class="cta-overlay" style="background:hsla(150,25%,30%,.87);"></div>
+        <div class="cta-content">
+          <h2>Have an Update to Share?</h2>
+          <p>Let us know about local initiatives, or browse upcoming sessions happening at the hub.</p>
+          <div class="btn-group">
+            <a href="contact.html" class="btn btn-primary">Send Us a Note →</a>
+            <a href="events.html" class="btn btn-ghost">Browse Events</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="page-tools" role="group" aria-label="Page actions">
+    <button class="sos-btn" type="button" onclick="showSOS()" aria-label="Get urgent help">
+      <span class="sos-icon" aria-hidden="true">SOS</span>
+      URGENT HELP
+    </button>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">↑</button>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="Community WellNest logo" style="height:36px;width:auto;" loading="lazy" decoding="async" width="1024" height="1024" />
+          <span>WellNest</span>
+        </div>
+        <p>This is a university website prototype, not a live healthcare or community support provider. Service and contact details are examples and are not verified.</p>
+        <p class="footer-note">Forms and chat are demos, not real contact channels. Their entries are not saved or sent. Theme and accessibility preferences are saved in this browser when available.</p>
+        <p class="footer-note">This prototype is in English only. It has no built-in translation or interpreter feature.</p>
+        <p class="footer-note">This site loads fonts from Google, which may receive basic connection information.</p>
+      </div>
+
+      <div>
+        <h2>Navigate</h2>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+          <a href="events.html">Events</a>
+      <a href="volunteering.html">Volunteer</a>
+          <a href="news.html">News</a>
+          <a href="contact.html">Contact</a>
+          <a href="job-seekers.html">Job Seekers</a>
+        </div>
+      </div>
+
+      <div>
+        <h2>Contact</h2>
+        <div class="footer-contact">
+          <p>No verified address, phone number or email is available for this prototype.</p></div>
+
+        <h2 class="mt-lg">Help</h2>
+        <div class="footer-contact">
+          <p>Use the urgent help button for immediate guidance.</p>
+          <p>The contact form is a demonstration; it does not send a message.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">© 2026 WellNest. All rights reserved.</div>
+  </footer>
+</body>
+</html>
+
+
+
+
+
+
+
