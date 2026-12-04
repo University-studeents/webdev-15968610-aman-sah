@@ -1,0 +1,398 @@
+﻿<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sample Community Events | WellNest</title>
+  <meta name="description" content="Browse fictional WellNest timetable examples. Dates, ages, costs, locations and availability are illustrative and must be confirmed." />
+  <meta name="theme-color" content="#183B2B" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <meta property="og:title" content="Sample Community Events | WellNest" />
+  <meta property="og:description" content="Browse fictional WellNest timetable examples. Dates, ages, costs, locations and availability are illustrative and must be confirmed." />
+  <meta property="og:image" content="images/events-nature-path.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/wellnest-fixes.css" />
+  <script defer src="js/app.js"></script>
+</head>
+<body class="events-page homepage-hero">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- HEADER -->
+  <header id="site-header">
+    <nav>
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Community WellNest Logo" style="height:48px; width:auto; vertical-align:middle;" width="1024" height="1024" />
+        <span style="margin-left: 0.5em; vertical-align:middle; font-weight: bold; font-size: 1.2em;">WellNest</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="events.html" aria-current="page">Events</a></li>
+        <li><a href="volunteering.html">Volunteer</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="job-seekers.html">Job Seekers</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-btn" id="theme-btn" aria-label="Toggle dark mode">🌙</button>
+        <a class="nav-book" href="booking.html">Booking Demo</a>
+        <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="events.html" aria-current="page">Events</a>
+      <a href="volunteering.html">Volunteer</a>
+          <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+      <a href="job-seekers.html">Job Seekers</a>
+          <a href="booking.html" class="mobile-book-btn">Booking Demo</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="wellnest-split-hero integrated-hero" aria-labelledby="hero-title">
+      <div class="split-hero-content">
+        <span class="split-hero-label">WEEKLY CALENDAR &amp; DROP-INS</span>
+        <h1 id="hero-title">Make Time for Something New.</h1>
+        <p>Browse fictional examples of groups, movement classes and practical sessions. Dates, availability and referral requirements are unverified.</p>
+      </div>
+      <div class="split-hero-image">
+        <img src="images/events-nature-path.jpg" alt="A sunlit gravel path winding through a leafy green park" loading="eager" fetchpriority="high" decoding="async" width="1600" height="1200" />
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="text-center mb-14 fade-up">
+        <h2 class="section-title">Sample Activity Timetable</h2>
+        <p class="section-sub">Browse sample listings and use the buttons below to filter by category. The listings and booking links are demonstrations only.</p>
+        <p class="section-sub" style="max-width:760px;margin:1rem auto 0;padding:1rem;border:1px solid var(--border);border-radius:14px;background:var(--card);font-size:.9rem"><strong>Prototype schedule:</strong> All activities on this page, including recurring sessions, and their dates, times, ages, costs, locations and availability are fictional examples, not confirmed offers. For every listing, eligibility, referral requirements and safeguarding arrangements are unverified; no verified provider contact details are available. Booking links open a demo only and do not reserve a place. Confirm all details with a real provider before making plans.</p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="filter-buttons fade-up" role="group" aria-label="Filter events by category">
+        <button type="button" class="filter-btn active" data-category="all" aria-pressed="true">All Events</button>
+        <button type="button" class="filter-btn" data-category="fitness" aria-pressed="false">Fitness</button>
+        <button type="button" class="filter-btn" data-category="social" aria-pressed="false">Social</button>
+        <button type="button" class="filter-btn" data-category="skills" aria-pressed="false">Skills</button>
+        <button type="button" class="filter-btn" data-category="youth" aria-pressed="false">Youth</button>
+        <button type="button" class="filter-btn" data-category="family" aria-pressed="false">Family</button>
+        <button type="button" class="filter-btn" data-category="children" aria-pressed="false">Children</button>
+      </div>
+      <p id="event-filter-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+      <!-- Interactive Events Calendar -->
+      <div class="events-calendar-layout fade-up" id="events-calendar-section">
+        <div class="events-calendar-card" id="events-calendar" role="region" aria-label="Interactive events calendar">
+          <div class="cal-header">
+            <div class="cal-nav-group">
+              <button type="button" class="cal-nav-btn" id="cal-prev" aria-label="Previous month">‹</button>
+              <h3 class="cal-month-label" id="cal-month-label" aria-live="polite"></h3>
+              <button type="button" class="cal-nav-btn" id="cal-next" aria-label="Next month">›</button>
+            </div>
+            <button type="button" class="cal-today-btn" id="cal-today">Today</button>
+          </div>
+          <div class="cal-weekdays" aria-hidden="true">
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+            <span>Sun</span>
+          </div>
+          <div class="cal-grid" id="cal-grid" role="group" aria-labelledby="cal-month-label"></div>
+          <div class="cal-legend">
+            <span class="cal-legend-item"><span class="cal-dot" aria-hidden="true"></span> Sample events</span>
+            <span class="cal-legend-item"><span class="cal-today-swatch" aria-hidden="true"></span> Today</span>
+          </div>
+        </div>
+
+        <aside class="cal-events-panel" id="cal-events-panel" aria-live="polite" aria-labelledby="cal-events-heading">
+          <div class="cal-panel-header">
+            <div>
+              <h3 id="cal-events-heading" class="cal-panel-title">Select a date</h3>
+              <p id="cal-events-subtitle" class="cal-panel-subtitle">Choose a highlighted date to see sessions and booking links.</p>
+            </div>
+            <button type="button" class="cal-clear-btn" id="cal-clear-date" hidden>Show month</button>
+          </div>
+          <div class="cal-events-list" id="cal-events-list"></div>
+        </aside>
+      </div>
+
+      <div class="grid grid-2" style="gap:2rem;">
+        <article class="event-card featured-event fade-up" data-category="social">
+          <div class="event-date"><span class="day">Mon</span><span class="num">18</span></div>
+          <div class="event-details">
+            <div class="event-meta"><span class="event-tag tag-social">Social</span></div>
+            <h3>Mindful Nature Walk</h3>
+            <p class="event-time">Time: 10:00 AM – 11:30 AM</p>
+            <p class="event-location">Location: Hub entrance</p>
+            <p>A sample idea for a gentle walk through nearby green spaces. Audience suitability and access requirements are unverified.</p>
+            <a href="booking.html?service=Group%20Activity&amp;step=2" class="pill-btn">Try Booking Demo →</a>
+          </div>
+        </article>
+
+        <article class="event-card fade-up" data-category="social">
+          <div class="event-date"><span class="day">Tue</span><span class="num">19</span></div>
+          <div class="event-details">
+            <img class="workshop-photo" src="images/community-group.jpg" alt="Members of a community group placing their hands together" loading="lazy" decoding="async" width="1920" height="1280" />
+            <div class="event-meta"><span class="event-tag tag-social">Social</span><span class="event-tag tag-family">Peer Group</span></div>
+            <h3>Coffee &amp; Conversation Circle</h3>
+            <p class="event-time">Tuesdays: 2:00–3:30 pm (sample timetable)</p>
+            <p class="event-location">Location: Main Hub, Café Area</p>
+            <p>Sample social activity for adults and older teenagers. Audience details are unverified; cost: free (fictional example, not a confirmed offer).</p>
+            <a href="booking.html?service=Group%20Activity&amp;step=2" class="pill-btn">Try Booking Demo →</a>
+          </div>
+        </article>
+
+        <article class="event-card fade-up" data-category="fitness">
+          <div class="event-date"><span class="day">Wed</span><span class="num">20</span></div>
+          <div class="event-details">
+            <div class="event-meta"><span class="event-tag tag-fitness">Fitness</span><span class="event-tag tag-fitness">Mental Health</span></div>
+            <h3>Yoga &amp; Breathwork Class</h3>
+            <p class="event-time">Time: 6:00 PM – 7:00 PM</p>
+            <p class="event-location">Location: Studio B (fictional example)</p>
+            <p>Sample yoga activity focusing on gentle movement and breathing. Suitability, equipment and cost are unverified.</p>
+            <a href="booking.html?service=Yoga%20Class&amp;step=2" class="pill-btn">Try Booking Demo →</a>
+          </div>
+        </article>
+
+        <article class="event-card fade-up" data-category="skills">
+          <div class="event-date"><span class="day">Thu</span><span class="num">21</span></div>
+          <div class="event-details">
+            <img class="workshop-photo" src="images/service-digital.jpg" alt="People learning together around a laptop" loading="lazy" decoding="async" width="800" height="533" />
+            <div class="event-meta"><span class="event-tag tag-skills">Skills</span></div>
+            <h3>Digital Skills Development Drop-In</h3>
+            <p class="event-time">Thursdays: 1:00–3:00 pm (sample timetable)</p>
+            <p class="event-location">Location: Computer Room</p>
+            <p>Sample learning topics include email, browsing and online safety. Audience and level are unverified; cost: free (fictional example, not a confirmed offer).</p>
+            <a href="booking.html?service=Skills%20Workshop&amp;step=2" class="pill-btn">Try Booking Demo →</a>
+          </div>
+        </article>
+
+        <article class="event-card fade-up" data-category="youth">
+          <div class="event-date"><span class="day">Fri</span><span class="num">22</span></div>
+          <div class="event-details">
+            <div class="event-meta"><span class="event-tag tag-youth">Youth</span><span class="event-tag tag-social">Social</span></div>
+            <h3>Youth After-School Club</h3>
+            <p class="event-time">Time: 4:00 PM – 6:00 PM</p>
+            <p class="event-location">Location: Youth Wing (fictional example)</p>
+            <p>Sample games, creative activities and mentoring for ages 11–18. Audience age and supervision requirements are fictional examples and unverified.</p>
+            <a href="contact.html" class="pill-btn">Open Contact Demo →</a>
+          </div>
+        </article>
+
+        <article class="event-card fade-up" data-category="family">
+          <div class="event-date"><span class="day">Sat</span><span class="num">23</span></div>
+          <div class="event-details">
+            <div class="event-meta"><span class="event-tag tag-family">Family</span><span class="event-tag tag-fitness">Fitness</span></div>
+            <h3>Family Fitness Day</h3>
+            <p class="event-time">Time: 10:00 AM – 12:00 PM</p>
+            <p class="event-location">Location: Multi-purpose Hall</p>
+            <p>Sample family dance, games and movement activities. Dates, audience suitability, supervision requirements and cost are unverified.</p>
+            <a href="booking.html?service=Group%20Activity&amp;step=2" class="pill-btn">Try Booking Demo →</a>
+          </div>
+        </article>
+
+        <article class="event-card fade-up" data-category="children">
+          <div class="event-date"><span class="day">Tue</span><span class="num">10</span></div>
+          <div class="event-details">
+            <div class="event-meta"><span class="event-tag tag-children">Children</span><span class="event-tag tag-family">Family</span></div>
+            <h3>Early-Years &amp; Primary Play</h3>
+            <p class="event-time">Tuesdays in term time: 10:00 am–11:30 am (sample timetable)</p>
+            <p class="event-location">Location: Family Room</p>
+            <p>Sample stories, play and creative activities for young children. Any age, supervision and cost information is fictional and unverified.</p>
+            <a href="booking.html?service=Group%20Activity&amp;step=2" class="pill-btn">Try Booking Demo →</a>
+          </div>
+        </article>
+
+        <article class="event-card fade-up" data-category="children">
+          <div class="event-date"><span class="day">Wed</span><span class="num">11</span></div>
+          <div class="event-details">
+            <img class="workshop-photo" src="images/news-art-therapy.jpg" alt="Paintbrushes and colourful paints for a creative activity" loading="lazy" decoding="async" width="800" height="533" />
+            <div class="event-meta"><span class="event-tag tag-children">Children</span></div>
+            <h3>Children’s Creative Club</h3>
+            <p class="event-time">Wednesdays in term time: 4:00 pm–5:30 pm (sample timetable)</p>
+            <p class="event-location">Location: Activity Room</p>
+            <p>Sample art, making and group games. Any age, cost, registration and supervision information is fictional and unverified.</p>
+            <a href="booking.html?service=Skills%20Workshop&amp;step=2" class="pill-btn">Try Booking Demo →</a>
+          </div>
+        </article>
+
+        <article class="event-card fade-up" data-category="family">
+          <div class="event-date"><span class="day">Sat</span><span class="num">14</span></div>
+          <div class="event-details">
+            <img class="workshop-photo" src="images/service-nutrition.jpg" alt="Two people preparing food together in a kitchen" loading="lazy" decoding="async" width="800" height="533" />
+            <div class="event-meta"><span class="event-tag tag-family">Family</span><span class="event-tag tag-children">Children</span></div>
+            <h3>Family Cooking &amp; Learning Workshop</h3>
+            <p class="event-time">Second Saturday each month: 1:00 pm–3:00 pm (sample timetable)</p>
+            <p class="event-location">Location: Community Kitchen</p>
+            <p>Sample shared cooking and creative learning. Any age, cost, registration, ingredients and access information is fictional and unverified.</p>
+            <a href="booking.html?service=Skills%20Workshop&amp;step=2" class="pill-btn">Try Booking Demo →</a>
+          </div>
+        </article>
+
+        <article class="event-card fade-up" data-category="children">
+          <div class="event-date"><span class="day">Mon</span><span class="num">26</span></div>
+          <div class="event-details">
+            <div class="event-meta"><span class="event-tag tag-children">Children</span><span class="event-tag tag-family">Family</span></div>
+            <h3>Summer Activity Camp</h3>
+            <p class="event-time">26–30 July 2027, weekdays: 9:00 am–3:00 pm (fictional prototype dates)</p>
+            <p class="event-location">Location: Main Hall and outdoor area</p>
+            <p>Sample school-holiday games, crafts and outdoor activities. Any age, cost and registration information is fictional and unverified.</p>
+            <a href="booking.html?service=Group%20Activity&amp;step=2" class="pill-btn">Register for Camp Demo →</a>
+          </div>
+        </article>
+
+        <article class="event-card fade-up" data-category="skills">
+          <div class="event-date"><span class="day">Thu</span><span class="num">05</span></div>
+          <div class="event-details">
+            <img class="workshop-photo" src="images/hero-community-event.jpg" alt="A facilitator guiding a group discussion around a table" loading="lazy" decoding="async" width="1920" height="1280" />
+            <div class="event-meta"><span class="event-tag tag-skills">Personal Development</span></div>
+            <h3>Personal Development Workshop</h3>
+            <p class="event-time">First Thursday each month: 4:30–6:00 pm (sample timetable)</p>
+            <p class="event-location">Location: Learning Room</p>
+            <p>Sample personal development and communication activities. Audience details are unverified; cost: free (fictional example, not a confirmed offer).</p>
+            <a href="booking.html?service=Skills%20Workshop&amp;step=2" class="pill-btn">Try Booking Demo →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container padding-top-0">
+      <div class="text-center mb-14 fade-up">
+        <h2 class="section-title">Sample Recurring Sessions</h2>
+        <p class="section-sub">Illustrative schedule examples only; no recurring sessions are verified.</p>
+      </div>
+      <div class="grid grid-2" style="gap:2rem;">
+        <article class="recurring-card fade-up" data-category="fitness">
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-6 4.1 12 2.2-6H21"></path></svg>
+          </div>
+          <div class="event-meta"><span class="event-tag tag-fitness">Fitness</span></div>
+          <h3>Pilates for Core Strength</h3>
+          <p class="recurring-time">Tuesdays &amp; Thursdays • 7:00 PM – 8:00 PM</p>
+          <p>Sample low-impact exercises to build core strength and mobility. Suitability and access requirements are unverified.</p>
+          <a href="booking.html?service=Pilates%20Class&amp;step=2" class="pill-btn">Try Booking Demo →</a>
+        </article>
+
+        <article class="recurring-card fade-up" data-category="fitness">
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l2.5 2.5"></path></svg>
+          </div>
+          <div class="event-meta"><span class="event-tag tag-fitness">Mental Health</span></div>
+          <h3>Evening Meditation Circle</h3>
+          <p class="recurring-time">Mondays, Wednesdays &amp; Fridays • 5:30 PM – 6:15 PM</p>
+          <p>Example guided breathing and relaxation activity. No session or wellbeing outcome is verified.</p>
+          <a href="booking.html?service=Group%20Activity&amp;step=2" class="pill-btn">Try Booking Demo →</a>
+        </article>
+
+        <article class="recurring-card fade-up" data-category="social">
+          <img class="workshop-photo" src="images/news-art-therapy.jpg" alt="Paintbrushes and colourful paints for an arts and crafts session" loading="lazy" decoding="async" width="800" height="533" />
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18 1.8 1.8 0 0 0 1.8-1.8c0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2a1.8 1.8 0 0 1 1.8-1.8H16a5 5 0 0 0 5-5c0-4.4-4-8-9-8Z"></path><circle cx="7.5" cy="10.5" r=".8"></circle><circle cx="10.5" cy="7.5" r=".8"></circle><circle cx="14.5" cy="7.5" r=".8"></circle></svg>
+          </div>
+          <div class="event-meta"><span class="event-tag tag-social">Social</span></div>
+          <h3>Arts &amp; Crafts Workshop</h3>
+          <p class="recurring-time">Saturdays • 2:00–4:00 pm (sample timetable)</p>
+          <p>Sample painting, collage and mixed-media activities. Location and audience are fictional examples; cost: free (fictional example, not a confirmed offer). Materials are unverified.</p>
+          <a href="booking.html?service=Skills%20Workshop&amp;step=2" class="pill-btn">Try Booking Demo →</a>
+        </article>
+
+        <article class="recurring-card fade-up" data-category="skills">
+          <img class="workshop-photo" src="images/hero-workshop.jpg" alt="Audience attending a community learning presentation" loading="lazy" decoding="async" width="1920" height="1280" />
+          <div class="icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5ZM20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5a2.5 2.5 0 0 1 2.5 2V5.5Z"></path></svg>
+          </div>
+          <div class="event-meta"><span class="event-tag tag-skills">Skills</span></div>
+          <h3>Community Reading &amp; Learning Circle</h3>
+          <p class="recurring-time">Second Sunday each month • 3:00–4:30 pm (sample timetable)</p>
+          <p>Sample reading and learning activity. The example location and audience are unverified; cost: free (fictional example, not a confirmed offer).</p>
+          <a href="booking.html?service=Group%20Activity&amp;step=2" class="pill-btn">Try Booking Demo →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container padding-top-0">
+      <div class="cta-banner fade-up">
+        <img src="images/hero-event-cta.jpg" alt="Residents talking together after a group session" loading="lazy" decoding="async" width="1920" height="1280" />
+        <div class="cta-overlay" style="background:hsla(150,25%,25%,.9);"></div>
+        <div class="cta-content">
+          <h2>Looking for a Specific Session?</h2>
+          <p>Use the contact demonstration to preview how someone might ask about a session; no enquiry is sent.</p>
+          <div class="btn-group">
+            <a href="contact.html" class="btn btn-primary">Open Contact Demo →</a>
+            <a href="services.html" class="btn btn-ghost">Browse All Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="page-tools" role="group" aria-label="Page actions">
+    <button class="sos-btn" type="button" onclick="showSOS()" aria-label="Get urgent help">
+      <span class="sos-icon" aria-hidden="true">SOS</span>
+      URGENT HELP
+    </button>
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top">↑</button>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="Community WellNest logo" style="height:36px;width:auto;" loading="lazy" decoding="async" width="1024" height="1024" />
+          <span>WellNest</span>
+        </div>
+        <p>This is a university website prototype, not a live healthcare or community support provider. Service and contact details are examples and are not verified.</p>
+        <p class="footer-note">Forms and chat are demos, not real contact channels. Their entries are not saved or sent. Theme and accessibility preferences are saved in this browser when available.</p>
+        <p class="footer-note">This prototype is in English only. It has no built-in translation or interpreter feature.</p>
+        <p class="footer-note">This site loads fonts from Google, which may receive basic connection information.</p>
+      </div>
+
+      <div>
+        <h2>Navigate</h2>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+          <a href="events.html">Events</a>
+      <a href="volunteering.html">Volunteer</a>
+          <a href="news.html">News</a>
+          <a href="contact.html">Contact</a>
+          <a href="job-seekers.html">Job Seekers</a>
+        </div>
+      </div>
+
+      <div>
+        <h2>Contact</h2>
+        <div class="footer-contact">
+          <p>No verified address, phone number or email is available for this prototype.</p></div>
+
+        <h2 class="mt-lg">Help</h2>
+        <div class="footer-contact">
+          <p>Use the urgent help button for immediate guidance.</p>
+          <p>The contact form is a demonstration; it does not send a message.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">© 2026 WellNest. All rights reserved.</div>
+  </footer>
+</body>
+</html>
+
+
+
+
+
+
+
