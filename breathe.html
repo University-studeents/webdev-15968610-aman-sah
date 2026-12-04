@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Breathe &amp; Mindfulness — WellNest</title>
+  <meta name="description" content="Optional breathing, sensory grounding and everyday mindfulness activities from WellNest, with links to NHS wellbeing resources." />
+  <meta name="theme-color" content="#183B2B" />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <meta property="og:title" content="Breathe &amp; Mindfulness — WellNest" />
+  <meta property="og:description" content="Take a moment with optional breathing, grounding and mindfulness activities." />
+  <meta property="og:image" content="images/hero-breathe-mindfulness.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/wellnest-fixes.css" />
+  <link rel="stylesheet" href="css/breathe.css" />
+  <script defer src="js/app.js"></script>
+  <script defer src="js/breathe.js"></script>
+</head>
+<body class="breathe-page subpage-shell homepage-hero">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header id="site-header">
+    <nav>
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="Community WellNest logo" style="height:48px;width:auto;vertical-align:middle;" width="1024" height="1024" />
+        <span style="margin-left:.5em;vertical-align:middle;font-weight:bold;font-size:1.2em;">WellNest</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="breathe.html" aria-current="page">Breathe</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="volunteering.html">Volunteer</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="job-seekers.html">Job Seekers</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-btn" id="theme-btn" aria-label="Toggle dark mode">🌙</button>
+        <a class="nav-book" href="booking.html">Book an Activity</a>
+        <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="breathe.html" aria-current="page">Breathe</a>
+      <a href="events.html">Events</a>
+      <a href="volunteering.html">Volunteer</a>
+      <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+      <a href="job-seekers.html">Job Seekers</a>
+      <a href="booking.html" class="mobile-book-btn">Book an Activity</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="wellnest-split-hero integrated-hero" aria-labelledby="hero-title">
+      <div class="split-hero-content">
+        <span class="split-hero-label">A QUIET MOMENT IN YOUR DAY</span>
+        <h1 id="hero-title">Take a Moment for Yourself.</h1>
+        <p>Choose an optional breathing cue, a sensory grounding activity or a few ideas for a more comfortable pause.</p>
+      </div>
+      <div class="split-hero-image">
+        <img src="images/hero-breathe-mindfulness.jpg" alt="A still lake bordered by evergreen trees and a quiet path, with mountains in the distance" loading="eager" fetchpriority="high" decoding="async" width="1600" height="1200" />
+      </div>
+    </section>
+
+    <section class="breathe-note container" role="note" aria-label="About these activities">
+      These are optional general wellbeing activities, not medical treatment. You can skip any step or stop at any time. Breathe naturally; there is no need to hold your breath or follow a particular pace.
+    </section>
+
+    <section class="section container breathe-section" id="breathing" aria-labelledby="breathing-title">
+      <div class="breathe-section-heading">
+        <span class="breathe-eyebrow">OPTIONAL GUIDANCE</span>
+        <h2 class="section-title" id="breathing-title">A breathing pause</h2>
+        <p class="section-sub">Let your breathing stay comfortable. Use the self-paced cue, or choose an optional gentle rhythm. You can ignore the circle and stop immediately if anything feels uncomfortable.</p>
+      </div>
+
+      <div class="breathe-tool" role="group" aria-labelledby="breathing-title">
+        <div class="breathe-visual">
+          <div class="breathe-orb-wrap">
+            <div class="breathe-orb" id="breath-orb" data-phase="rest" aria-hidden="true"></div>
+          </div>
+          <p class="breathe-phase" id="breath-phase" aria-live="polite">Ready when you are</p>
+          <p class="breathe-static-note" id="breath-static-note" hidden>Reduced-motion alternative: the circle stays still. Read the words and breathe in or out only when comfortable; you can also ignore the cues.</p>
+        </div>
+
+        <div class="breathe-controls">
+          <div class="breathe-field">
+            <label for="breath-pace">Breathing cue</label>
+            <select id="breath-pace">
+              <option value="manual" selected>Self-paced: press Next cue</option>
+              <option value="4">Optional cue: 4 seconds per phase</option>
+              <option value="6">Optional cue: 6 seconds per phase</option>
+              <option value="8">Optional cue: 8 seconds per phase</option>
+            </select>
+          </div>
+          <div class="breathe-field">
+            <label for="breath-duration">Optional session timer</label>
+            <select id="breath-duration">
+              <option value="0" selected>No timer</option>
+              <option value="60">1 minute</option>
+              <option value="180">3 minutes</option>
+              <option value="300">5 minutes</option>
+            </select>
+          </div>
+
+          <div class="breathe-timer-line">
+            <span>Time remaining</span>
+            <output id="breath-timer" aria-live="off">No timer set</output>
+          </div>
+
+          <div class="breathe-button-row" role="group" aria-label="Breathing controls">
+            <button type="button" class="btn btn-primary" id="breath-start">Start</button>
+            <button type="button" class="btn btn-ghost" id="breath-pause" disabled>Pause</button>
+            <button type="button" class="btn btn-ghost" id="breath-resume" disabled>Resume</button>
+            <button type="button" class="btn btn-ghost" id="breath-stop" disabled>Stop</button>
+            <button type="button" class="btn btn-ghost" id="breath-reset">Reset</button>
+            <button type="button" class="btn btn-ghost" id="breath-next-cue" disabled>Next cue</button>
+          </div>
+          <p class="breathe-status" id="breath-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section breathe-band" id="grounding" aria-labelledby="grounding-title">
+      <div class="container breathe-section">
+        <div class="breathe-section-heading">
+          <span class="breathe-eyebrow">LOOK AROUND, AT YOUR OWN PACE</span>
+          <h2 class="section-title" id="grounding-title">5-4-3-2-1 grounding</h2>
+          <p class="section-sub">Notice what is around you, one sense at a time. Skip anything that does not suit you; no answers are collected.</p>
+        </div>
+
+        <div class="grounding-panel" role="group" aria-labelledby="grounding-step-title">
+          <ol class="grounding-step-list" id="grounding-step-list" aria-label="Grounding activity steps">
+            <li aria-current="step">See</li>
+            <li>Feel</li>
+            <li>Hear</li>
+            <li>Smell</li>
+            <li>Taste</li>
+          </ol>
+          <progress id="grounding-progress" max="5" value="1" aria-label="Grounding activity progress"></progress>
+          <p class="grounding-count" id="grounding-count">Step 1 of 5</p>
+          <h3 id="grounding-step-title">Five things you can see</h3>
+          <p class="grounding-prompt" id="grounding-prompt">Look around and notice five things you can see. You might notice a colour, a shape or the way light falls. There is no need to name them aloud.</p>
+          <p class="grounding-status" id="grounding-status" role="status" aria-live="polite">Choose Next when you are ready.</p>
+          <div class="grounding-controls" role="group" aria-label="Grounding activity controls">
+            <button type="button" class="btn btn-ghost" id="grounding-previous" disabled>Previous</button>
+            <button type="button" class="btn btn-ghost" id="grounding-skip">Skip this step</button>
+            <button type="button" class="btn btn-primary" id="grounding-next">Next</button>
+            <button type="button" class="btn btn-ghost" id="grounding-restart">Restart</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container breathe-section" id="sensory-awareness" aria-labelledby="sensory-title">
+      <div class="breathe-section-heading">
+        <span class="breathe-eyebrow">A PERSONAL COMFORT CHECK-IN</span>
+        <h2 class="section-title" id="sensory-title">Everyday sensory preferences</h2>
+        <p class="section-sub">Choose any options that sound comfortable to you. Your choices stay in this page only and are not saved or sent anywhere.</p>
+      </div>
+
+      <form class="sensory-form" id="sensory-form" autocomplete="off">
+        <fieldset class="sensory-question">
+          <legend>Which natural sound would you prefer nearby?</legend>
+          <label for="sense-sound">Sound preference</label>
+          <select id="sense-sound" required>
+            <option value="" selected disabled>Choose an option</option>
+            <option value="birds">Birdsong</option>
+            <option value="water">Gentle water sounds</option>
+            <option value="rain">Soft rain</option>
+            <option value="quiet">Quiet or no added sound</option>
+          </select>
+        </fieldset>
+        <fieldset class="sensory-question">
+          <legend>What kind of surroundings feel most comfortable?</legend>
+          <label for="sense-space">Surroundings</label>
+          <select id="sense-space" required>
+            <option value="" selected disabled>Choose an option</option>
+            <option value="open">An open, uncluttered space</option>
+            <option value="cosy">A cosy, familiar corner</option>
+            <option value="green">A place with plants or greenery</option>
+            <option value="quiet">A quiet space with few distractions</option>
+          </select>
+        </fieldset>
+        <fieldset class="sensory-question">
+          <legend>Which relaxing activity appeals to you today?</legend>
+          <label for="sense-activity">Activity preference</label>
+          <select id="sense-activity" required>
+            <option value="" selected disabled>Choose an option</option>
+            <option value="reading">Reading quietly</option>
+            <option value="walk">A gentle walk</option>
+            <option value="music">Listening to music</option>
+            <option value="making">Drawing or making something</option>
+          </select>
+        </fieldset>
+        <fieldset class="sensory-question">
+          <legend>What lighting would you choose?</legend>
+          <label for="sense-light">Lighting preference</label>
+          <select id="sense-light" required>
+            <option value="" selected disabled>Choose an option</option>
+            <option value="daylight">Natural daylight</option>
+            <option value="warm">Soft, warm light</option>
+            <option value="bright">Bright, even light</option>
+            <option value="dim">Low light</option>
+          </select>
+        </fieldset>
+        <fieldset class="sensory-question">
+          <legend>Where would you prefer a quiet pause?</legend>
+          <label for="sense-place">Quiet-space preference</label>
+          <select id="sense-place" required>
+            <option value="" selected disabled>Choose an option</option>
+            <option value="garden">A garden or green space</option>
+            <option value="window">Near a window</option>
+            <option value="library">A calm reading space</option>
+            <option value="home">A familiar place at home</option>
+          </select>
+        </fieldset>
+        <div class="sensory-form-actions">
+          <button type="submit" class="btn btn-primary">Show my ideas</button>
+          <button type="reset" class="btn btn-ghost" id="sensory-reset">Clear choices</button>
+        </div>
+      </form>
+      <div class="sensory-results" id="sensory-results" role="region" hidden aria-labelledby="sensory-results-title">
+        <h3 id="sensory-results-title">A few ideas to try</h3>
+        <p>These are simple suggestions based on the preferences you selected, not an assessment or diagnosis.</p>
+        <ul id="sensory-suggestions"></ul>
+      </div>
+      <p class="sensory-status" id="sensory-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="section breathe-band" id="wellbeing-resources" aria-labelledby="resources-title">
+      <div class="container breathe-section">
+        <div class="breathe-section-heading">
+          <span class="breathe-eyebrow">FURTHER READING</span>
+          <h2 class="section-title" id="resources-title">Mindfulness and everyday wellbeing</h2>
+          <p class="section-sub">These NHS resources offer general information and ideas. They are not a substitute for medical advice or treatment.</p>
+        </div>
+        <div class="breathe-resource-grid">
+          <article class="breathe-resource">
+            <h3>Mindful awareness</h3>
+            <p>Notice one detail around you, such as a colour, sound or texture, without needing to change it.</p>
+            <a href="https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/what-is-mindfulness/" target="_blank" rel="noopener noreferrer">NHS: What is mindfulness? ↗</a>
+          </article>
+          <article class="breathe-resource">
+            <h3>Gentle relaxation</h3>
+            <p>Choose a comfortable position and let your shoulders rest if that feels right for you.</p>
+            <a href="https://www.nhs.uk/every-mind-matters/mental-health-issues/stress/" target="_blank" rel="noopener noreferrer">NHS: Dealing with stress ↗</a>
+          </article>
+          <article class="breathe-resource">
+            <h3>Connect with nature</h3>
+            <p>From indoors or outdoors, notice a nearby plant, patch of sky or changing light.</p>
+            <a href="https://www.nhs.uk/every-mind-matters/" target="_blank" rel="noopener noreferrer">NHS Every Mind Matters ↗</a>
+          </article>
+          <article class="breathe-resource">
+            <h3>Everyday wellbeing</h3>
+            <p>Explore general wellbeing information and choose an idea that feels manageable for you.</p>
+            <a href="https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/" target="_blank" rel="noopener noreferrer">NHS: Mental wellbeing tips ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="WellNest logo" style="height:36px;width:auto;" loading="lazy" decoding="async" width="1024" height="1024" />
+          <span>WellNest</span>
+        </div>
+        <p>This is a university website prototype, not a live healthcare or community support provider. Service and contact details are examples and are not verified.</p>
+        <p class="footer-note">Forms and chat are demos, not real contact channels. Their entries are not saved or sent. Theme and accessibility preferences are saved in this browser when available.</p>
+        <p class="footer-note">This prototype is in English only. It has no built-in translation or interpreter feature.</p>
+        <p class="footer-note">This site loads fonts from Google, which may receive basic connection information.</p>
+      </div>
+      <div>
+        <h2>Navigate</h2>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Services</a>
+          <a href="breathe.html" aria-current="page">Breathe</a>
+          <a href="events.html">Events</a>
+          <a href="volunteering.html">Volunteer</a>
+          <a href="news.html">News</a>
+          <a href="contact.html">Contact</a>
+          <a href="job-seekers.html">Job Seekers</a>
+        </div>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <div class="footer-contact">
+          <p>No verified address, phone number or email is available for this prototype.</p></div>
+        <h2 class="mt-lg">Help</h2>
+        <div class="footer-contact">
+          <p>Use the urgent help button for immediate guidance.</p>
+          <p>The contact form is a demonstration; it does not send a message.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 WellNest. All rights reserved.</div>
+  </footer>
+</body>
+</html>
