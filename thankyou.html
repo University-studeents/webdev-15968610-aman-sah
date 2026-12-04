@@ -1,0 +1,236 @@
+﻿<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking Demo – WellNest</title>
+  <meta name="description" content="Your WellNest booking demonstration is complete. No appointment has been sent or confirmed." />
+  <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/wellnest-fixes.css" />
+  <script defer src="js/app.js"></script>
+  <style>
+    /* ── Confirmation card ── */
+    .confirm-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 70vh;
+      padding: 4rem 1.5rem;
+    }
+    .confirm-card {
+      background: var(--card);
+      border: 1px solid var(--border, rgba(23,63,53,.12));
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      max-width: 600px;
+      width: 100%;
+      padding: 3rem 2.5rem;
+      text-align: center;
+    }
+    @media (max-width: 480px) {
+      .confirm-card { padding: 2rem 1.25rem; }
+    }
+
+    /* ── Animated checkmark ── */
+    .check-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--primary-soft, rgba(82,125,105,.12));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      animation: pop-in .5s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .check-circle { animation: none; }
+    }
+    @keyframes pop-in {
+      from { transform: scale(0); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+    .check-circle svg {
+      color: var(--primary);
+      animation: draw-tick .4s .3s ease both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .check-circle svg { animation: none; }
+    }
+    @keyframes draw-tick {
+      from { stroke-dashoffset: 48; }
+      to   { stroke-dashoffset: 0; }
+    }
+    .check-circle svg path {
+      stroke-dasharray: 48;
+      stroke-dashoffset: 0;
+    }
+
+    /* ── Booking summary ── */
+    .booking-summary {
+      border: 1px solid var(--border, rgba(23,63,53,.12));
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin: 1.75rem 0 2rem;
+      text-align: left;
+      font-size: .95rem;
+    }
+    .booking-summary p {
+      margin: .4rem 0;
+      display: flex;
+      gap: .5rem;
+    }
+    .booking-summary strong { color: var(--fg); min-width: 80px; flex-shrink: 0; }
+
+    /* ── Prototype notice ── */
+    .prototype-note {
+      border: 1px solid var(--border, rgba(23,63,53,.15));
+      border-radius: 14px;
+      background: var(--accent-soft, #F1E7D6);
+      padding: 1rem 1.25rem;
+      font-size: .88rem;
+      color: var(--muted-fg);
+      margin-bottom: 2rem;
+    }
+  </style>
+</head>
+<body class="thankyou-page subpage-shell homepage-hero">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <header id="site-header">
+    <nav>
+      <a href="index.html" class="logo">
+        <img src="images/logo.png" alt="WellNest logo" style="height:48px;width:auto;vertical-align:middle;" width="1024" height="1024" />
+        <span style="margin-left:.5em;vertical-align:middle;font-weight:bold;font-size:1.2em;">WellNest</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="volunteering.html">Volunteer</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="job-seekers.html">Job Seekers</a></li>
+      </ul>
+      <div class="nav-right">
+        <button class="theme-btn" id="theme-btn" aria-label="Toggle dark mode">🌙</button>
+        <a class="nav-book" href="booking.html">Book an Activity</a>
+        <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="events.html">Events</a>
+      <a href="volunteering.html">Volunteer</a>
+          <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+      <a href="job-seekers.html">Job Seekers</a>
+          <a href="booking.html" class="mobile-book-btn">Book an Activity</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="confirm-wrap">
+      <div class="confirm-card">
+
+        <!-- Animated checkmark -->
+        <div class="check-circle" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+        </div>
+
+        <h1 style="font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:.5rem;">Booking Demo Complete</h1>
+        <p style="color:var(--muted-fg);margin-bottom:1.5rem;">Your sample session choices have been used to demonstrate the booking flow.</p>
+
+        <!-- Prototype notice -->
+        <div class="prototype-note" role="note">
+          <strong>Prototype only.</strong> No appointment has been created, confirmed or sent. This demo does not ask for personal details.
+        </div>
+
+        <!-- Booking summary (populated by app.js) -->
+        <div class="booking-summary" id="booking-summary-panel" aria-live="polite">
+          <p><strong>Service:</strong> <span id="review-service">—</span></p>
+          <p><strong>Date:</strong> <span id="review-date">—</span></p>
+          <p><strong>Time:</strong> <span id="review-time">—</span></p>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="btn-group" style="justify-content:center;">
+          <a href="index.html" class="btn btn-primary">Return Home →</a>
+          <a href="events.html" class="btn btn-ghost">Browse Events</a>
+        </div>
+
+        <p style="margin-top:1.75rem;font-size:.85rem;color:var(--muted-fg);">
+          No verified contact details are available for this prototype. No appointment has been made.
+        </p>
+
+      </div>
+    </div>
+  </main>
+
+  <div class="page-tools">
+    <button type="button" class="sos-btn" onclick="showSOS()" aria-label="Get urgent help">
+      <div class="sos-icon">SOS</div>URGENT HELP
+    </button>
+    <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="WellNest logo" style="height:36px;width:auto;" loading="lazy" decoding="async" width="1024" height="1024" />
+          <span>WellNest</span>
+        </div>
+        <p>This is a university website prototype, not a live healthcare or community support provider. Service and contact details are examples and are not verified.</p>
+        <p class="footer-note">Forms and chat are demos, not real contact channels. Their entries are not saved or sent. Theme and accessibility preferences are saved in this browser when available.</p>
+        <p class="footer-note">This prototype is in English only. It has no built-in translation or interpreter feature.</p>
+        <p class="footer-note">This site loads fonts from Google, which may receive basic connection information.</p>
+      </div>
+
+      <div>
+        <h2>Navigate</h2>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+          <a href="events.html">Events</a>
+      <a href="volunteering.html">Volunteer</a>
+          <a href="news.html">News</a>
+          <a href="contact.html">Contact</a>
+          <a href="job-seekers.html">Job Seekers</a>
+        </div>
+      </div>
+
+      <div>
+        <h2>Contact</h2>
+        <div class="footer-contact">
+          <p>No verified address, phone number or email is available for this prototype.</p></div>
+        <h2 class="mt-lg">Help</h2>
+        <div class="footer-contact">
+          <p>Use the urgent help button for immediate guidance.</p>
+          <p>The contact form is a demonstration; it does not send a message.</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 WellNest. All rights reserved.</div>
+  </footer>
+
+</body>
+</html>
+
+
+
+
+
+
+
